@@ -1,0 +1,189 @@
+{
+  "env": "LunarLander-v3",
+  "reward_threshold": 200,
+  "final_eval_episodes": 100,
+  "final_eval_seeds": "10000-10099",
+  "random_policy": {
+    "episodes": 100,
+    "mean": -180.52229747215108,
+    "std": 105.52353238420376,
+    "min": -481.59153835682224,
+    "max": -9.403183609087947
+  },
+  "algos": {
+    "dqn": {
+      "name": "Double DQN",
+      "mean_of_seed_means": 269.0169815844822,
+      "seeds_solved": 3,
+      "runs": [
+        {
+          "seed": 0,
+          "steps": 500000,
+          "gradient_steps": 490001,
+          "train_seconds": 611.55,
+          "steps_per_second": 817.6,
+          "solved_at_step": 150000,
+          "best_step": 375000,
+          "best_train_eval_mean": 263.45911244015554,
+          "final_eval": {
+            "episodes": 100,
+            "mean": 269.35915919388395,
+            "std": 61.45236616346659,
+            "min": -4.593533033868539,
+            "max": 317.44120069266717
+          }
+        },
+        {
+          "seed": 1,
+          "steps": 500000,
+          "gradient_steps": 490001,
+          "train_seconds": 609.84,
+          "steps_per_second": 819.9,
+          "solved_at_step": 250000,
+          "best_step": 375000,
+          "best_train_eval_mean": 273.6719783963305,
+          "final_eval": {
+            "episodes": 100,
+            "mean": 259.72445818655956,
+            "std": 73.0815824730889,
+            "min": 34.63558215103825,
+            "max": 319.40669692232575
+          }
+        },
+        {
+          "seed": 2,
+          "steps": 500000,
+          "gradient_steps": 490001,
+          "train_seconds": 615.77,
+          "steps_per_second": 812.0,
+          "solved_at_step": 150000,
+          "best_step": 350000,
+          "best_train_eval_mean": 278.3341412441587,
+          "final_eval": {
+            "episodes": 100,
+            "mean": 277.9673273730031,
+            "std": 26.917924970486517,
+            "min": 157.87265337887305,
+            "max": 324.0740155471477
+          }
+        }
+      ]
+    },
+    "dqn_plus": {
+      "name": "Dueling Double DQN, 3-step returns",
+      "mean_of_seed_means": 270.3955600553622,
+      "seeds_solved": 3,
+      "runs": [
+        {
+          "seed": 0,
+          "steps": 500000,
+          "gradient_steps": 490001,
+          "train_seconds": 679.22,
+          "steps_per_second": 736.1,
+          "solved_at_step": 200000,
+          "best_step": 325000,
+          "best_train_eval_mean": 282.60007806476915,
+          "final_eval": {
+            "episodes": 100,
+            "mean": 260.10527471216835,
+            "std": 65.78836224561556,
+            "min": 4.751260666902638,
+            "max": 317.98173995229934
+          }
+        },
+        {
+          "seed": 1,
+          "steps": 500000,
+          "gradient_steps": 490001,
+          "train_seconds": 676.15,
+          "steps_per_second": 739.5,
+          "solved_at_step": 50000,
+          "best_step": 475000,
+          "best_train_eval_mean": 289.09518602618556,
+          "final_eval": {
+            "episodes": 100,
+            "mean": 271.36002318201093,
+            "std": 96.61129313803525,
+            "min": -574.6517173307273,
+            "max": 322.9432570265629
+          }
+        },
+        {
+          "seed": 2,
+          "steps": 500000,
+          "gradient_steps": 490001,
+          "train_seconds": 677.22,
+          "steps_per_second": 738.3,
+          "solved_at_step": 100000,
+          "best_step": 500000,
+          "best_train_eval_mean": 286.31510071137575,
+          "final_eval": {
+            "episodes": 100,
+            "mean": 279.7213822719073,
+            "std": 44.93218917798329,
+            "min": 40.42656375976708,
+            "max": 319.91879055777343
+          }
+        }
+      ]
+    },
+    "ppo": {
+      "name": "PPO, 16 vector envs",
+      "mean_of_seed_means": 253.38135009048628,
+      "seeds_solved": 3,
+      "runs": [
+        {
+          "seed": 0,
+          "steps": 999424,
+          "gradient_steps": 62464,
+          "train_seconds": 166.79,
+          "steps_per_second": 5992.0,
+          "solved_at_step": 737280,
+          "best_step": 933888,
+          "best_train_eval_mean": 240.25163466667283,
+          "final_eval": {
+            "episodes": 100,
+            "mean": 235.17492591348625,
+            "std": 39.50111932545194,
+            "min": 12.155233151835446,
+            "max": 279.29129376762046
+          }
+        },
+        {
+          "seed": 1,
+          "steps": 999424,
+          "gradient_steps": 62464,
+          "train_seconds": 154.68,
+          "steps_per_second": 6461.4,
+          "solved_at_step": 409600,
+          "best_step": 983040,
+          "best_train_eval_mean": 266.8054530223033,
+          "final_eval": {
+            "episodes": 100,
+            "mean": 267.05342721441843,
+            "std": 21.409947679351497,
+            "min": 223.72446298597515,
+            "max": 310.20130836544445
+          }
+        },
+        {
+          "seed": 2,
+          "steps": 999424,
+          "gradient_steps": 62464,
+          "train_seconds": 164.97,
+          "steps_per_second": 6058.2,
+          "solved_at_step": 589824,
+          "best_step": 983040,
+          "best_train_eval_mean": 258.45087817807723,
+          "final_eval": {
+            "episodes": 100,
+            "mean": 257.91569714355415,
+            "std": 20.626097009754826,
+            "min": 218.32272739269098,
+            "max": 295.2147886918833
+          }
+        }
+      ]
+    }
+  }
+}

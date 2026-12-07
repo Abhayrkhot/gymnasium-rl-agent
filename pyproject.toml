@@ -1,10 +1,10 @@
 [project]
 name = "gymnasium-rl-agent"
 version = "0.1.0"
-description = "DQN agent for Gymnasium environments, built from the Gymnasium Basic Usage guide"
+description = "DQN and PPO agents for Gymnasium environments, built from the Gymnasium Basic Usage guide"
 requires-python = ">=3.10"
 dependencies = [
-    "gymnasium[classic-control]>=1.0",
+    "gymnasium[classic-control,box2d]>=1.1",
     "torch>=2.2",
     "numpy>=1.24",
     "matplotlib>=3.7",

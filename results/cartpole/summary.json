@@ -2,6 +2,7 @@
   "env": "CartPole-v1",
   "reward_threshold": 475.0,
   "final_eval_episodes": 100,
+  "final_eval_seeds": "10000-10099",
   "random_policy": {
     "episodes": 100,
     "mean": 21.68,
@@ -9,50 +10,64 @@
     "min": 8.0,
     "max": 71.0
   },
-  "dqn_runs": [
-    {
-      "seed": 0,
-      "solved_at_step": 62500,
-      "steps": 62500,
-      "train_seconds": 23.79,
-      "steps_per_second": 2627.0,
-      "final_eval": {
-        "episodes": 100,
-        "mean": 500.0,
-        "std": 0.0,
-        "min": 500.0,
-        "max": 500.0
-      }
-    },
-    {
-      "seed": 1,
-      "solved_at_step": 57500,
-      "steps": 57500,
-      "train_seconds": 22.01,
-      "steps_per_second": 2612.9,
-      "final_eval": {
-        "episodes": 100,
-        "mean": 500.0,
-        "std": 0.0,
-        "min": 500.0,
-        "max": 500.0
-      }
-    },
-    {
-      "seed": 2,
-      "solved_at_step": 55000,
-      "steps": 55000,
-      "train_seconds": 21.29,
-      "steps_per_second": 2583.5,
-      "final_eval": {
-        "episodes": 100,
-        "mean": 500.0,
-        "std": 0.0,
-        "min": 500.0,
-        "max": 500.0
-      }
+  "algos": {
+    "dqn": {
+      "name": "Double DQN",
+      "mean_of_seed_means": 500.0,
+      "seeds_solved": 3,
+      "runs": [
+        {
+          "seed": 0,
+          "steps": 62500,
+          "gradient_steps": 61501,
+          "train_seconds": 27.0,
+          "steps_per_second": 2315.2,
+          "solved_at_step": 62500,
+          "best_step": 62500,
+          "best_train_eval_mean": 500.0,
+          "final_eval": {
+            "episodes": 100,
+            "mean": 500.0,
+            "std": 0.0,
+            "min": 500.0,
+            "max": 500.0
+          }
+        },
+        {
+          "seed": 1,
+          "steps": 57500,
+          "gradient_steps": 56501,
+          "train_seconds": 24.87,
+          "steps_per_second": 2311.6,
+          "solved_at_step": 57500,
+          "best_step": 57500,
+          "best_train_eval_mean": 500.0,
+          "final_eval": {
+            "episodes": 100,
+            "mean": 500.0,
+            "std": 0.0,
+            "min": 500.0,
+            "max": 500.0
+          }
+        },
+        {
+          "seed": 2,
+          "steps": 55000,
+          "gradient_steps": 54001,
+          "train_seconds": 23.58,
+          "steps_per_second": 2332.6,
+          "solved_at_step": 55000,
+          "best_step": 55000,
+          "best_train_eval_mean": 500.0,
+          "final_eval": {
+            "episodes": 100,
+            "mean": 500.0,
+            "std": 0.0,
+            "min": 500.0,
+            "max": 500.0
+          }
+        }
+      ]
     }
-  ],
-  "dqn_mean_of_seed_means": 500.0,
-  "seeds_solved": 3
+  }
 }

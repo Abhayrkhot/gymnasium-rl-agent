@@ -1,5 +1,6 @@
 {
   "env": "CartPole-v1",
+  "algo": "dqn",
   "seed": 2,
   "config": {
     "gamma": 0.99,
@@ -18,13 +19,15 @@
       128
     ],
     "max_grad_norm": 10.0,
-    "double_dqn": true
+    "double_dqn": true,
+    "dueling": false,
+    "n_step": 1
   },
   "reward_threshold": 475.0,
   "steps": 55000,
   "gradient_steps": 54001,
-  "train_seconds": 21.29,
-  "steps_per_second": 2583.5,
+  "train_seconds": 23.58,
+  "steps_per_second": 2332.6,
   "solved_at_step": 55000,
   "best_step": 55000,
   "best_train_eval_mean": 500.0,

@@ -6,15 +6,19 @@ LunarLander-v3, ...). It replaces the ``env.action_space.sample()`` call from th
 Gymnasium "Basic Usage" loop with a learned epsilon-greedy policy.
 
 Pieces:
-* ``QNetwork``: an MLP that maps an observation to one Q-value per action.
+* ``QNetwork``: an MLP that maps an observation to one Q-value per action,
+  optionally with a dueling head (separate state-value and advantage streams).
 * ``ReplayBuffer``: a fixed-size ring buffer of past transitions.
-* ``DQNAgent``: epsilon-greedy acting, Double DQN targets, Huber loss and a
-  soft-updated target network.
+* ``DQNAgent``: epsilon-greedy acting, Double DQN targets over n-step returns,
+  Huber loss and a soft-updated target network.
+
+With the defaults (``dueling=False, n_step=1``) this is plain Double DQN.
 """
 
 from __future__ import annotations
 
 import copy
+from collections import deque
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -43,27 +47,43 @@ class DQNConfig:
     hidden_sizes: tuple[int, ...] = (128, 128)
     max_grad_norm: float = 10.0
     double_dqn: bool = True
+    dueling: bool = False  # Q(s, a) = V(s) + A(s, a) - mean_a A(s, a)
+    n_step: int = 1  # bootstrap after n rewards instead of 1
 
 
 class QNetwork(nn.Module):
     """MLP that outputs Q(s, a) for every action a."""
 
-    def __init__(self, obs_dim: int, n_actions: int, hidden_sizes: tuple[int, ...]):
+    def __init__(self, obs_dim: int, n_actions: int, hidden_sizes: tuple[int, ...], dueling: bool = False):
         super().__init__()
+        self.dueling = dueling
         layers: list[nn.Module] = []
         in_dim = obs_dim
         for size in hidden_sizes:
             layers += [nn.Linear(in_dim, size), nn.ReLU()]
             in_dim = size
-        layers.append(nn.Linear(in_dim, n_actions))
-        self.net = nn.Sequential(*layers)
+        if dueling:
+            self.net = nn.Sequential(*layers)
+            self.value = nn.Linear(in_dim, 1)
+            self.advantage = nn.Linear(in_dim, n_actions)
+        else:
+            layers.append(nn.Linear(in_dim, n_actions))
+            self.net = nn.Sequential(*layers)
 
     def forward(self, obs: torch.Tensor) -> torch.Tensor:
-        return self.net(obs)
+        if not self.dueling:
+            return self.net(obs)
+        h = self.net(obs)
+        adv = self.advantage(h)
+        return self.value(h) + adv - adv.mean(dim=1, keepdim=True)
 
 
 class ReplayBuffer:
-    """Fixed-size ring buffer of (obs, action, reward, next_obs, terminated)."""
+    """Fixed-size ring buffer of (obs, action, return, next_obs, terminated, discount).
+
+    ``discount`` is gamma**k, where k is how many rewards ``return`` sums (k = n_step,
+    or fewer at the end of an episode).
+    """
 
     def __init__(self, capacity: int, obs_dim: int, rng: np.random.Generator):
         self.capacity = capacity
@@ -73,19 +93,21 @@ class ReplayBuffer:
         self.actions = np.zeros(capacity, dtype=np.int64)
         self.rewards = np.zeros(capacity, dtype=np.float32)
         self.terminated = np.zeros(capacity, dtype=np.float32)
+        self.discounts = np.zeros(capacity, dtype=np.float32)
         self.pos = 0
         self.size = 0
 
     def __len__(self) -> int:
         return self.size
 
-    def add(self, obs, action: int, reward: float, next_obs, terminated: bool) -> None:
+    def add(self, obs, action: int, reward: float, next_obs, terminated: bool, discount: float) -> None:
         i = self.pos
         self.obs[i] = obs
         self.actions[i] = action
         self.rewards[i] = reward
         self.next_obs[i] = next_obs
         self.terminated[i] = float(terminated)
+        self.discounts[i] = discount
         self.pos = (self.pos + 1) % self.capacity
         self.size = min(self.size + 1, self.capacity)
 
@@ -97,24 +119,27 @@ class ReplayBuffer:
             "rewards": self.rewards[idx],
             "next_obs": self.next_obs[idx],
             "terminated": self.terminated[idx],
+            "discounts": self.discounts[idx],
         }
 
 
-def _check_spaces(observation_space: gym.Space, action_space: gym.Space) -> tuple[int, int]:
+def check_spaces(observation_space: gym.Space, action_space: gym.Space) -> tuple[int, int]:
     if not isinstance(action_space, gym.spaces.Discrete):
         raise TypeError(
-            f"DQN needs a Discrete action space, got {action_space}. "
-            "Continuous control needs an actor-critic method such as SAC or TD3."
+            f"this agent needs a Discrete action space, got {action_space}. "
+            "Continuous control needs an algorithm such as SAC or TD3."
         )
     if not isinstance(observation_space, gym.spaces.Box) or len(observation_space.shape) != 1:
         raise TypeError(
-            f"DQNAgent needs a 1-D Box observation space, got {observation_space}. "
+            f"this agent needs a 1-D Box observation space, got {observation_space}. "
             "Wrap the env with gymnasium.wrappers.FlattenObservation first."
         )
     return int(observation_space.shape[0]), int(action_space.n)
 
 
 class DQNAgent:
+    algo = "dqn"
+
     def __init__(
         self,
         observation_space: gym.Space,
@@ -123,18 +148,19 @@ class DQNAgent:
         seed: int = 0,
         device: str = "cpu",
     ):
-        self.obs_dim, self.n_actions = _check_spaces(observation_space, action_space)
+        self.obs_dim, self.n_actions = check_spaces(observation_space, action_space)
         self.config = config or DQNConfig()
         self.device = torch.device(device)
         self.rng = np.random.default_rng(seed)
         torch.manual_seed(seed)
 
         cfg = self.config
-        self.q_net = QNetwork(self.obs_dim, self.n_actions, tuple(cfg.hidden_sizes)).to(self.device)
+        self.q_net = QNetwork(self.obs_dim, self.n_actions, tuple(cfg.hidden_sizes), cfg.dueling).to(self.device)
         self.target_net = copy.deepcopy(self.q_net)
         self.target_net.requires_grad_(False)
         self.optimizer = torch.optim.Adam(self.q_net.parameters(), lr=cfg.lr)
         self.buffer = ReplayBuffer(cfg.buffer_size, self.obs_dim, self.rng)
+        self._pending: deque[tuple[np.ndarray, int, float]] = deque()  # steps not yet in the buffer
         self.steps = 0  # environment steps observed so far
         self.updates = 0  # gradient steps taken so far
 
@@ -154,13 +180,20 @@ class DQNAgent:
             return int(self.q_net(obs_t).argmax(dim=1).item())
 
     # ---------------------------------------------------------------- learning
-    def observe(self, obs, action: int, reward: float, next_obs, terminated: bool) -> float | None:
-        """Store one transition and train when it is time. Returns the loss if an update ran.
+    def observe(
+        self, obs, action: int, reward: float, next_obs, terminated: bool, truncated: bool = False
+    ) -> float | None:
+        """Record one env step and train when it is time. Returns the loss if an update ran.
 
-        Pass ``terminated``, not ``terminated or truncated``: a time-limit truncation
-        is not a real end state, so its target must still bootstrap from next_obs.
+        ``terminated`` and ``truncated`` are kept apart: a time-limit truncation is not a
+        real end state, so its target still bootstraps from next_obs. Both end the
+        episode, which flushes the partial n-step returns into the buffer.
         """
-        self.buffer.add(obs, action, reward, next_obs, terminated)
+        self._pending.append((obs, action, reward))
+        episode_over = terminated or truncated
+        if episode_over or len(self._pending) == self.config.n_step:
+            self._flush(next_obs, terminated, everything=episode_over)
+
         self.steps += 1
         cfg = self.config
         if self.steps < cfg.learning_starts or self.steps % cfg.train_freq != 0:
@@ -168,10 +201,33 @@ class DQNAgent:
         losses = [self._gradient_step() for _ in range(cfg.gradient_steps)]
         return float(np.mean(losses))
 
+    def _flush(self, next_obs, terminated: bool, everything: bool) -> None:
+        """Turn the oldest pending step (or all of them) into n-step transitions.
+
+        A transition starting at step t stores the return r_t + g r_{t+1} + ... over
+        the pending rewards, the observation after the last of them, and g**k.
+        """
+        gamma = self.config.gamma
+        while self._pending:
+            ret, discount = 0.0, 1.0
+            for _obs, _action, r in self._pending:
+                ret += discount * r
+                discount *= gamma
+            first_obs, first_action, _ = self._pending.popleft()
+            self.buffer.add(first_obs, first_action, ret, next_obs, terminated, discount)
+            if not everything:
+                break
+
     def compute_targets(
-        self, rewards: torch.Tensor, next_obs: torch.Tensor, terminated: torch.Tensor
+        self,
+        rewards: torch.Tensor,
+        next_obs: torch.Tensor,
+        terminated: torch.Tensor,
+        discounts: torch.Tensor | None = None,
     ) -> torch.Tensor:
-        """Bellman targets r + gamma * (1 - terminated) * Q_target(s', a*)."""
+        """Bellman targets R + g**k * (1 - terminated) * Q_target(s', a*)."""
+        if discounts is None:
+            discounts = torch.full_like(rewards, self.config.gamma)
         with torch.no_grad():
             if self.config.double_dqn:
                 # Double DQN: the online net picks a*, the target net scores it.
@@ -179,13 +235,13 @@ class DQNAgent:
                 next_q = self.target_net(next_obs).gather(1, next_actions).squeeze(1)
             else:
                 next_q = self.target_net(next_obs).max(dim=1).values
-            return rewards + self.config.gamma * (1.0 - terminated) * next_q
+            return rewards + discounts * (1.0 - terminated) * next_q
 
     def _gradient_step(self) -> float:
         cfg = self.config
         batch = {k: torch.as_tensor(v, device=self.device) for k, v in self.buffer.sample(cfg.batch_size).items()}
         q = self.q_net(batch["obs"]).gather(1, batch["actions"].unsqueeze(1)).squeeze(1)
-        targets = self.compute_targets(batch["rewards"], batch["next_obs"], batch["terminated"])
+        targets = self.compute_targets(batch["rewards"], batch["next_obs"], batch["terminated"], batch["discounts"])
         loss = F.smooth_l1_loss(q, targets)
 
         self.optimizer.zero_grad(set_to_none=True)
@@ -205,6 +261,7 @@ class DQNAgent:
         path.parent.mkdir(parents=True, exist_ok=True)
         torch.save(
             {
+                "algo": self.algo,
                 "q_net": self.q_net.state_dict(),
                 "config": asdict(self.config),
                 "obs_dim": self.obs_dim,
