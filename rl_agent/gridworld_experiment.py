@@ -1,6 +1,6 @@
-"""Compare Q-learning on the grid world with 500, 1,000 and 2,000 training episodes.
+"""Compare Q-learning on the grid world with 500 to 5,000 training episodes.
 
-    python -m rl_agent.gridworld_experiment                    # 3 budgets x 10 seeds, about 15 s
+    python -m rl_agent.gridworld_experiment                    # 6 budgets x 10 seeds, under a minute
     python -m rl_agent.gridworld_experiment --budgets 500 2000 --seeds 0 1 2
 
 Main runs: epsilon decays over the first half of each budget, so every budget is a
@@ -90,6 +90,11 @@ def _fmt(s: dict, digits: int = 1, sign: bool = False) -> str:
     return text + (f", never in {s['never']} seeds" if s.get("never") else "")
 
 
+def _fmt_g(s: dict) -> str:
+    """Two significant figures, for errors that span several orders of magnitude."""
+    return f"{s['mean']:.2g} ({s['min']:.2g} to {s['max']:.2g})"
+
+
 def comparison_table(agg: dict[int, dict], decay_label) -> list[str]:
     budgets = list(agg)
     cells = agg[budgets[0]]["cells"]
@@ -103,7 +108,7 @@ def comparison_table(agg: dict[int, dict], decay_label) -> list[str]:
         ("mean training return, all episodes", lambda b, a: _fmt(a["mean_return_all"], 1, True)),
         ("cells where the greedy action is a shortest-path move", lambda b, a: f"{_fmt(a['optimal_actions'], 1)} of {a['cells']}"),
         ("seeds with an optimal policy in every cell", lambda b, a: f"{a['seeds_all_actions_optimal']}/{a['seeds']}"),
-        (f"mean abs error of max Q vs V* ({cells} cells)", lambda b, a: _fmt(a["value_error_mean"], 3)),
+        (f"mean abs error of max Q vs V* ({cells} cells)", lambda b, a: _fmt_g(a["value_error_mean"])),
         ("training time per run", lambda b, a: f"{a['train_seconds']['mean'] * 1000:.0f} ms"),
     ]
     lines = ["| | " + " | ".join(f"{b:,} episodes" for b in budgets) + " |", "|---" * (len(budgets) + 1) + "|"]
@@ -114,7 +119,7 @@ def comparison_table(agg: dict[int, dict], decay_label) -> list[str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--budgets", type=int, nargs="+", default=[500, 1000, 2000])
+    parser.add_argument("--budgets", type=int, nargs="+", default=[500, 1000, 2000, 3000, 4000, 5000])
     parser.add_argument("--seeds", type=int, nargs="+", default=list(range(10)))
     parser.add_argument("--out", default="results/gridworld")
     args = parser.parse_args()

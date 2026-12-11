@@ -105,9 +105,9 @@
           "never": 0
         },
         "train_seconds": {
-          "mean": 0.04432043890701607,
-          "min": 0.04027724516345188,
-          "max": 0.075160005944781,
+          "mean": 0.03920806433307007,
+          "min": 0.03787340468261391,
+          "max": 0.04075286857550964,
           "never": 0
         },
         "cells": 21
@@ -173,7 +173,7 @@
           "goal_rate_all": 0.94,
           "obstacle_hits": 504,
           "off_grid_hits": 722,
-          "train_seconds": 0.041566906322259456
+          "train_seconds": 0.04075286857550964
         },
         {
           "seed": 1,
@@ -235,7 +235,7 @@
           "goal_rate_all": 0.952,
           "obstacle_hits": 399,
           "off_grid_hits": 785,
-          "train_seconds": 0.040413872397039086
+          "train_seconds": 0.039602075587026775
         },
         {
           "seed": 2,
@@ -297,7 +297,7 @@
           "goal_rate_all": 0.958,
           "obstacle_hits": 437,
           "off_grid_hits": 711,
-          "train_seconds": 0.075160005944781
+          "train_seconds": 0.03787340468261391
         },
         {
           "seed": 3,
@@ -359,7 +359,7 @@
           "goal_rate_all": 0.946,
           "obstacle_hits": 514,
           "off_grid_hits": 835,
-          "train_seconds": 0.04189782397588715
+          "train_seconds": 0.04041239427169785
         },
         {
           "seed": 4,
@@ -421,7 +421,7 @@
           "goal_rate_all": 0.956,
           "obstacle_hits": 412,
           "off_grid_hits": 804,
-          "train_seconds": 0.04032095649745315
+          "train_seconds": 0.03911116946255788
         },
         {
           "seed": 5,
@@ -483,7 +483,7 @@
           "goal_rate_all": 0.958,
           "obstacle_hits": 489,
           "off_grid_hits": 725,
-          "train_seconds": 0.04067533847410232
+          "train_seconds": 0.03901015914743766
         },
         {
           "seed": 6,
@@ -545,7 +545,7 @@
           "goal_rate_all": 0.952,
           "obstacle_hits": 414,
           "off_grid_hits": 840,
-          "train_seconds": 0.04189608048181981
+          "train_seconds": 0.03977515996666625
         },
         {
           "seed": 7,
@@ -607,7 +607,7 @@
           "goal_rate_all": 0.956,
           "obstacle_hits": 434,
           "off_grid_hits": 822,
-          "train_seconds": 0.04034653661074117
+          "train_seconds": 0.038664378225803375
         },
         {
           "seed": 8,
@@ -669,7 +669,7 @@
           "goal_rate_all": 0.956,
           "obstacle_hits": 433,
           "off_grid_hits": 828,
-          "train_seconds": 0.04027724516345188
+          "train_seconds": 0.03821803565369919
         },
         {
           "seed": 9,
@@ -731,7 +731,7 @@
           "goal_rate_all": 0.944,
           "obstacle_hits": 480,
           "off_grid_hits": 754,
-          "train_seconds": 0.04064962320262566
+          "train_seconds": 0.038660997757688165
         }
       ]
     },
@@ -790,9 +790,9 @@
           "never": 0
         },
         "train_seconds": {
-          "mean": 0.08201661316561512,
-          "min": 0.07940349314594641,
-          "max": 0.08555973699549213,
+          "mean": 0.07879308453411796,
+          "min": 0.0757949102553539,
+          "max": 0.08079200523206964,
           "never": 0
         },
         "cells": 21
@@ -858,7 +858,7 @@
           "goal_rate_all": 0.955,
           "obstacle_hits": 904,
           "off_grid_hits": 1395,
-          "train_seconds": 0.08050273807020858
+          "train_seconds": 0.0757949102553539
         },
         {
           "seed": 1,
@@ -920,7 +920,7 @@
           "goal_rate_all": 0.957,
           "obstacle_hits": 721,
           "off_grid_hits": 1648,
-          "train_seconds": 0.0817819296498783
+          "train_seconds": 0.07747715915320441
         },
         {
           "seed": 2,
@@ -982,7 +982,7 @@
           "goal_rate_all": 0.952,
           "obstacle_hits": 1011,
           "off_grid_hits": 1367,
-          "train_seconds": 0.0814509367919527
+          "train_seconds": 0.08025568537414074
         },
         {
           "seed": 3,
@@ -1044,7 +1044,7 @@
           "goal_rate_all": 0.937,
           "obstacle_hits": 952,
           "off_grid_hits": 1554,
-          "train_seconds": 0.08425726986024529
+          "train_seconds": 0.08079200523206964
         },
         {
           "seed": 4,
@@ -1106,7 +1106,7 @@
           "goal_rate_all": 0.946,
           "obstacle_hits": 944,
           "off_grid_hits": 1487,
-          "train_seconds": 0.08555973699549213
+          "train_seconds": 0.0793592159752734
         },
         {
           "seed": 5,
@@ -1168,7 +1168,7 @@
           "goal_rate_all": 0.96,
           "obstacle_hits": 913,
           "off_grid_hits": 1388,
-          "train_seconds": 0.07940349314594641
+          "train_seconds": 0.07919095159741119
         },
         {
           "seed": 6,
@@ -1230,7 +1230,7 @@
           "goal_rate_all": 0.951,
           "obstacle_hits": 1004,
           "off_grid_hits": 1519,
-          "train_seconds": 0.08231701061595231
+          "train_seconds": 0.08005164552014321
         },
         {
           "seed": 7,
@@ -1292,7 +1292,7 @@
           "goal_rate_all": 0.95,
           "obstacle_hits": 915,
           "off_grid_hits": 1446,
-          "train_seconds": 0.08231096988311037
+          "train_seconds": 0.08019755210261792
         },
         {
           "seed": 8,
@@ -1354,7 +1354,7 @@
           "goal_rate_all": 0.957,
           "obstacle_hits": 1019,
           "off_grid_hits": 1364,
-          "train_seconds": 0.08079669991275296
+          "train_seconds": 0.07599664339795709
         },
         {
           "seed": 9,
@@ -1416,7 +1416,7 @@
           "goal_rate_all": 0.949,
           "obstacle_hits": 842,
           "off_grid_hits": 1631,
-          "train_seconds": 0.08178534673061222
+          "train_seconds": 0.07881507673300803
         }
       ]
     },
@@ -1475,9 +1475,9 @@
           "never": 0
         },
         "train_seconds": {
-          "mean": 0.1668071381514892,
-          "min": 0.16313589294441044,
-          "max": 0.1705363026703708,
+          "mean": 0.1593627191556152,
+          "min": 0.1572728778119199,
+          "max": 0.1628775531426072,
           "never": 0
         },
         "cells": 21
@@ -1543,7 +1543,7 @@
           "goal_rate_all": 0.9545,
           "obstacle_hits": 1979,
           "off_grid_hits": 2723,
-          "train_seconds": 0.16683494951575994
+          "train_seconds": 0.1572728778119199
         },
         {
           "seed": 1,
@@ -1605,7 +1605,7 @@
           "goal_rate_all": 0.9505,
           "obstacle_hits": 1637,
           "off_grid_hits": 3386,
-          "train_seconds": 0.1705363026703708
+          "train_seconds": 0.16137367382179946
         },
         {
           "seed": 2,
@@ -1667,7 +1667,7 @@
           "goal_rate_all": 0.953,
           "obstacle_hits": 1891,
           "off_grid_hits": 2724,
-          "train_seconds": 0.16430631262483075
+          "train_seconds": 0.15756003238493577
         },
         {
           "seed": 3,
@@ -1729,7 +1729,7 @@
           "goal_rate_all": 0.9525,
           "obstacle_hits": 1865,
           "off_grid_hits": 2752,
-          "train_seconds": 0.16313589294441044
+          "train_seconds": 0.15901238191872835
         },
         {
           "seed": 4,
@@ -1791,7 +1791,7 @@
           "goal_rate_all": 0.9505,
           "obstacle_hits": 1902,
           "off_grid_hits": 3088,
-          "train_seconds": 0.16999004763783887
+          "train_seconds": 0.15803630667505786
         },
         {
           "seed": 5,
@@ -1853,7 +1853,7 @@
           "goal_rate_all": 0.9415,
           "obstacle_hits": 1691,
           "off_grid_hits": 3176,
-          "train_seconds": 0.16752299736253917
+          "train_seconds": 0.15998409694293514
         },
         {
           "seed": 6,
@@ -1915,7 +1915,7 @@
           "goal_rate_all": 0.954,
           "obstacle_hits": 1630,
           "off_grid_hits": 3312,
-          "train_seconds": 0.16319212375674397
+          "train_seconds": 0.1589845385751687
         },
         {
           "seed": 7,
@@ -1977,7 +1977,7 @@
           "goal_rate_all": 0.957,
           "obstacle_hits": 1901,
           "off_grid_hits": 2703,
-          "train_seconds": 0.164992168021854
+          "train_seconds": 0.15832170756766573
         },
         {
           "seed": 8,
@@ -2039,7 +2039,7 @@
           "goal_rate_all": 0.955,
           "obstacle_hits": 1660,
           "off_grid_hits": 3062,
-          "train_seconds": 0.1684244378702715
+          "train_seconds": 0.16020402271533385
         },
         {
           "seed": 9,
@@ -2101,7 +2101,2062 @@
           "goal_rate_all": 0.947,
           "obstacle_hits": 2087,
           "off_grid_hits": 3007,
-          "train_seconds": 0.16913614911027253
+          "train_seconds": 0.1628775531426072
+        }
+      ]
+    },
+    "3000": {
+      "aggregate": {
+        "seeds": 10,
+        "final_steps": {
+          "mean": 8.0,
+          "min": 8.0,
+          "max": 8.0,
+          "never": 0
+        },
+        "final_return": {
+          "mean": 3.0,
+          "min": 3.0,
+          "max": 3.0,
+          "never": 0
+        },
+        "final_reached": 10,
+        "optimal_from_episode": {
+          "mean": 38.0,
+          "min": 28.0,
+          "max": 61.0,
+          "never": 0
+        },
+        "ma_near_optimal_episode": {
+          "mean": 1524.2,
+          "min": 1489.0,
+          "max": 1560.0,
+          "never": 0
+        },
+        "mean_return_last_100": {
+          "mean": 2.806,
+          "min": 2.64,
+          "max": 2.95,
+          "never": 0
+        },
+        "mean_return_all": {
+          "mean": -13.075333333333333,
+          "min": -13.420333333333334,
+          "max": -12.432666666666666,
+          "never": 0
+        },
+        "optimal_actions": {
+          "mean": 21.0,
+          "min": 21.0,
+          "max": 21.0,
+          "never": 0
+        },
+        "seeds_all_actions_optimal": 10,
+        "seeds_all_paths_optimal": 10,
+        "value_error_mean": {
+          "mean": 0.005600266925678112,
+          "min": 2.260525784784983e-05,
+          "max": 0.04597998609114198,
+          "never": 0
+        },
+        "train_seconds": {
+          "mean": 0.24076555635547264,
+          "min": 0.23514430009527132,
+          "max": 0.24608385452302173,
+          "never": 0
+        },
+        "cells": 21
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 2.686146234951553e-05,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 61,
+          "ma_near_optimal_episode": 1492,
+          "mean_return_last_100": 2.81,
+          "mean_return_all": -13.193333333333333,
+          "goal_rate_all": 0.9523333333333334,
+          "obstacle_hits": 2990,
+          "off_grid_hits": 4222,
+          "train_seconds": 0.24105099291773513
+        },
+        {
+          "seed": 1,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 0.0023842578109178575,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 28,
+          "ma_near_optimal_episode": 1522,
+          "mean_return_last_100": 2.71,
+          "mean_return_all": -13.236666666666666,
+          "goal_rate_all": 0.949,
+          "obstacle_hits": 2620,
+          "off_grid_hits": 4640,
+          "train_seconds": 0.24246746650896966
+        },
+        {
+          "seed": 2,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 0.004682921128451166,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 36,
+          "ma_near_optimal_episode": 1523,
+          "mean_return_last_100": 2.75,
+          "mean_return_all": -13.333333333333334,
+          "goal_rate_all": 0.9516666666666667,
+          "obstacle_hits": 2471,
+          "off_grid_hits": 4883,
+          "train_seconds": 0.2421433224226348
+        },
+        {
+          "seed": 3,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 0.00017531286446068183,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 36,
+          "ma_near_optimal_episode": 1544,
+          "mean_return_last_100": 2.78,
+          "mean_return_all": -12.896,
+          "goal_rate_all": 0.947,
+          "obstacle_hits": 2929,
+          "off_grid_hits": 4134,
+          "train_seconds": 0.23514430009527132
+        },
+        {
+          "seed": 4,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 0.0005169905138152155,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 37,
+          "ma_near_optimal_episode": 1528,
+          "mean_return_last_100": 2.81,
+          "mean_return_all": -13.420333333333334,
+          "goal_rate_all": 0.9453333333333334,
+          "obstacle_hits": 2489,
+          "off_grid_hits": 4887,
+          "train_seconds": 0.24362684728112072
+        },
+        {
+          "seed": 5,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 6.0190519272941755e-05,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 40,
+          "ma_near_optimal_episode": 1551,
+          "mean_return_last_100": 2.92,
+          "mean_return_all": -13.020666666666667,
+          "goal_rate_all": 0.953,
+          "obstacle_hits": 3149,
+          "off_grid_hits": 4021,
+          "train_seconds": 0.2436643152614124
+        },
+        {
+          "seed": 6,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 0.04597998609114198,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 35,
+          "ma_near_optimal_episode": 1516,
+          "mean_return_last_100": 2.95,
+          "mean_return_all": -13.188333333333333,
+          "goal_rate_all": 0.9513333333333334,
+          "obstacle_hits": 2691,
+          "off_grid_hits": 4600,
+          "train_seconds": 0.23560593283036724
+        },
+        {
+          "seed": 7,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 0.0001643360250861901,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 38,
+          "ma_near_optimal_episode": 1560,
+          "mean_return_last_100": 2.85,
+          "mean_return_all": -12.432666666666666,
+          "goal_rate_all": 0.9526666666666667,
+          "obstacle_hits": 2809,
+          "off_grid_hits": 4080,
+          "train_seconds": 0.23948462249245495
+        },
+        {
+          "seed": 8,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 0.0019892075834377168,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 35,
+          "ma_near_optimal_episode": 1489,
+          "mean_return_last_100": 2.84,
+          "mean_return_all": -12.808333333333334,
+          "goal_rate_all": 0.9516666666666667,
+          "obstacle_hits": 2718,
+          "off_grid_hits": 4330,
+          "train_seconds": 0.24608385452302173
+        },
+        {
+          "seed": 9,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 2.260525784784983e-05,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 34,
+          "ma_near_optimal_episode": 1517,
+          "mean_return_last_100": 2.64,
+          "mean_return_all": -13.223666666666666,
+          "goal_rate_all": 0.949,
+          "obstacle_hits": 2790,
+          "off_grid_hits": 4448,
+          "train_seconds": 0.23838390922173858
+        }
+      ]
+    },
+    "4000": {
+      "aggregate": {
+        "seeds": 10,
+        "final_steps": {
+          "mean": 8.0,
+          "min": 8.0,
+          "max": 8.0,
+          "never": 0
+        },
+        "final_return": {
+          "mean": 3.0,
+          "min": 3.0,
+          "max": 3.0,
+          "never": 0
+        },
+        "final_reached": 10,
+        "optimal_from_episode": {
+          "mean": 38.5,
+          "min": 27.0,
+          "max": 61.0,
+          "never": 0
+        },
+        "ma_near_optimal_episode": {
+          "mean": 2006.5,
+          "min": 1975.0,
+          "max": 2029.0,
+          "never": 0
+        },
+        "mean_return_last_100": {
+          "mean": 2.837,
+          "min": 2.74,
+          "max": 2.94,
+          "never": 0
+        },
+        "mean_return_all": {
+          "mean": -13.173024999999999,
+          "min": -13.75325,
+          "max": -12.638,
+          "never": 0
+        },
+        "optimal_actions": {
+          "mean": 21.0,
+          "min": 21.0,
+          "max": 21.0,
+          "never": 0
+        },
+        "seeds_all_actions_optimal": 10,
+        "seeds_all_paths_optimal": 10,
+        "value_error_mean": {
+          "mean": 4.823229612648621e-05,
+          "min": 4.163672843541614e-08,
+          "max": 0.0002742230919762382,
+          "never": 0
+        },
+        "train_seconds": {
+          "mean": 0.32212712341570293,
+          "min": 0.31689948932034895,
+          "max": 0.32824128115316853,
+          "never": 0
+        },
+        "cells": 21
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.072102323785798e-06,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 50,
+          "ma_near_optimal_episode": 2008,
+          "mean_return_last_100": 2.91,
+          "mean_return_all": -13.57675,
+          "goal_rate_all": 0.9495,
+          "obstacle_hits": 3122,
+          "off_grid_hits": 6830,
+          "train_seconds": 0.32824128115316853
+        },
+        {
+          "seed": 1,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 6.714471803245406e-05,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 27,
+          "ma_near_optimal_episode": 2029,
+          "mean_return_last_100": 2.9,
+          "mean_return_all": -12.9915,
+          "goal_rate_all": 0.95175,
+          "obstacle_hits": 3331,
+          "off_grid_hits": 6200,
+          "train_seconds": 0.31766219320707023
+        },
+        {
+          "seed": 2,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 0.0001246893615270919,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 39,
+          "ma_near_optimal_episode": 2026,
+          "mean_return_last_100": 2.83,
+          "mean_return_all": -12.93225,
+          "goal_rate_all": 0.95575,
+          "obstacle_hits": 3179,
+          "off_grid_hits": 6389,
+          "train_seconds": 0.32230313430773094
+        },
+        {
+          "seed": 3,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.9054969168679003e-06,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 41,
+          "ma_near_optimal_episode": 2015,
+          "mean_return_last_100": 2.83,
+          "mean_return_all": -13.40625,
+          "goal_rate_all": 0.95225,
+          "obstacle_hits": 3925,
+          "off_grid_hits": 5947,
+          "train_seconds": 0.32040497404523194
+        },
+        {
+          "seed": 4,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 4.163672843541614e-08,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 33,
+          "ma_near_optimal_episode": 1975,
+          "mean_return_last_100": 2.81,
+          "mean_return_all": -13.24425,
+          "goal_rate_all": 0.95225,
+          "obstacle_hits": 3218,
+          "off_grid_hits": 6401,
+          "train_seconds": 0.32068679365329444
+        },
+        {
+          "seed": 5,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 7.79690585092244e-06,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 61,
+          "ma_near_optimal_episode": 2016,
+          "mean_return_last_100": 2.78,
+          "mean_return_all": -13.302,
+          "goal_rate_all": 0.955,
+          "obstacle_hits": 3372,
+          "off_grid_hits": 6436,
+          "train_seconds": 0.32785004674224183
+        },
+        {
+          "seed": 6,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.0920709750474243e-06,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 32,
+          "ma_near_optimal_episode": 1985,
+          "mean_return_last_100": 2.75,
+          "mean_return_all": -12.638,
+          "goal_rate_all": 0.95825,
+          "obstacle_hits": 3899,
+          "off_grid_hits": 5593,
+          "train_seconds": 0.31834450940368697
+        },
+        {
+          "seed": 7,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 4.168260900333245e-06,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 36,
+          "ma_near_optimal_episode": 1982,
+          "mean_return_last_100": 2.94,
+          "mean_return_all": -13.07775,
+          "goal_rate_all": 0.95025,
+          "obstacle_hits": 4030,
+          "off_grid_hits": 5610,
+          "train_seconds": 0.3224101240048185
+        },
+        {
+          "seed": 8,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.8931603368563914e-07,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 30,
+          "ma_near_optimal_episode": 2018,
+          "mean_return_last_100": 2.74,
+          "mean_return_all": -13.75325,
+          "goal_rate_all": 0.953,
+          "obstacle_hits": 3490,
+          "off_grid_hits": 6738,
+          "train_seconds": 0.3264686883194372
+        },
+        {
+          "seed": 9,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 0.0002742230919762382,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 36,
+          "ma_near_optimal_episode": 2011,
+          "mean_return_last_100": 2.88,
+          "mean_return_all": -12.80825,
+          "goal_rate_all": 0.951,
+          "obstacle_hits": 3421,
+          "off_grid_hits": 6056,
+          "train_seconds": 0.31689948932034895
+        }
+      ]
+    },
+    "5000": {
+      "aggregate": {
+        "seeds": 10,
+        "final_steps": {
+          "mean": 8.0,
+          "min": 8.0,
+          "max": 8.0,
+          "never": 0
+        },
+        "final_return": {
+          "mean": 3.0,
+          "min": 3.0,
+          "max": 3.0,
+          "never": 0
+        },
+        "final_reached": 10,
+        "optimal_from_episode": {
+          "mean": 41.5,
+          "min": 25.0,
+          "max": 61.0,
+          "never": 0
+        },
+        "ma_near_optimal_episode": {
+          "mean": 2506.5,
+          "min": 2468.0,
+          "max": 2534.0,
+          "never": 0
+        },
+        "mean_return_last_100": {
+          "mean": 2.8549999999999995,
+          "min": 2.79,
+          "max": 2.9,
+          "never": 0
+        },
+        "mean_return_all": {
+          "mean": -13.219159999999999,
+          "min": -13.556,
+          "max": -12.7578,
+          "never": 0
+        },
+        "optimal_actions": {
+          "mean": 21.0,
+          "min": 21.0,
+          "max": 21.0,
+          "never": 0
+        },
+        "seeds_all_actions_optimal": 10,
+        "seeds_all_paths_optimal": 10,
+        "value_error_mean": {
+          "mean": 1.6125012697522034e-06,
+          "min": 2.338869838543663e-14,
+          "max": 1.1594333948547078e-05,
+          "never": 0
+        },
+        "train_seconds": {
+          "mean": 0.4037547018378973,
+          "min": 0.4013641601195559,
+          "max": 0.40570540772750974,
+          "never": 0
+        },
+        "cells": 21
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 7.368402100112126e-09,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 48,
+          "ma_near_optimal_episode": 2468,
+          "mean_return_last_100": 2.8,
+          "mean_return_all": -13.556,
+          "goal_rate_all": 0.947,
+          "obstacle_hits": 4219,
+          "off_grid_hits": 8171,
+          "train_seconds": 0.4053708789870143
+        },
+        {
+          "seed": 1,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.8645058345510636e-06,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 37,
+          "ma_near_optimal_episode": 2501,
+          "mean_return_last_100": 2.79,
+          "mean_return_all": -13.162,
+          "goal_rate_all": 0.9516,
+          "obstacle_hits": 4322,
+          "off_grid_hits": 7771,
+          "train_seconds": 0.4040859972592443
+        },
+        {
+          "seed": 2,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 2.3758802332925672e-08,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 34,
+          "ma_near_optimal_episode": 2534,
+          "mean_return_last_100": 2.9,
+          "mean_return_all": -13.0046,
+          "goal_rate_all": 0.9508,
+          "obstacle_hits": 4540,
+          "off_grid_hits": 7221,
+          "train_seconds": 0.40570540772750974
+        },
+        {
+          "seed": 3,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 2.338869838543663e-14,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 25,
+          "ma_near_optimal_episode": 2488,
+          "mean_return_last_100": 2.89,
+          "mean_return_all": -13.4186,
+          "goal_rate_all": 0.948,
+          "obstacle_hits": 4694,
+          "off_grid_hits": 7544,
+          "train_seconds": 0.4013641601195559
+        },
+        {
+          "seed": 4,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.1594333948547078e-05,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 48,
+          "ma_near_optimal_episode": 2508,
+          "mean_return_last_100": 2.88,
+          "mean_return_all": -13.4534,
+          "goal_rate_all": 0.9534,
+          "obstacle_hits": 4608,
+          "off_grid_hits": 7928,
+          "train_seconds": 0.4020458676968701
+        },
+        {
+          "seed": 5,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 4.5171626862297454e-09,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 61,
+          "ma_near_optimal_episode": 2524,
+          "mean_return_last_100": 2.83,
+          "mean_return_all": -12.7578,
+          "goal_rate_all": 0.954,
+          "obstacle_hits": 5090,
+          "off_grid_hits": 6682,
+          "train_seconds": 0.40376526152249426
+        },
+        {
+          "seed": 6,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 2.7046460988293983e-07,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 55,
+          "ma_near_optimal_episode": 2491,
+          "mean_return_last_100": 2.9,
+          "mean_return_all": -13.2034,
+          "goal_rate_all": 0.951,
+          "obstacle_hits": 4270,
+          "off_grid_hits": 7806,
+          "train_seconds": 0.40564146608812734
+        },
+        {
+          "seed": 7,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 7.535879645171831e-10,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 26,
+          "ma_near_optimal_episode": 2511,
+          "mean_return_last_100": 2.84,
+          "mean_return_all": -13.5538,
+          "goal_rate_all": 0.9496,
+          "obstacle_hits": 3938,
+          "off_grid_hits": 8448,
+          "train_seconds": 0.4044329402386211
+        },
+        {
+          "seed": 8,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 7.415702485942467e-08,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 38,
+          "ma_near_optimal_episode": 2526,
+          "mean_return_last_100": 2.89,
+          "mean_return_all": -12.9964,
+          "goal_rate_all": 0.951,
+          "obstacle_hits": 4365,
+          "off_grid_hits": 7538,
+          "train_seconds": 0.4018002556404099
+        },
+        {
+          "seed": 9,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 2.2851533012090474e-06,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 43,
+          "ma_near_optimal_episode": 2514,
+          "mean_return_last_100": 2.83,
+          "mean_return_all": -13.0856,
+          "goal_rate_all": 0.9492,
+          "obstacle_hits": 4358,
+          "off_grid_hits": 7559,
+          "train_seconds": 0.40333478309912607
         }
       ]
     }
@@ -2163,9 +4218,9 @@
           "never": 0
         },
         "train_seconds": {
-          "mean": 0.04083834908087738,
-          "min": 0.03944833646528423,
-          "max": 0.043445139250252396,
+          "mean": 0.039114460413111375,
+          "min": 0.037938411929644644,
+          "max": 0.04063149215653539,
           "never": 0
         },
         "cells": 21
@@ -2231,7 +4286,7 @@
           "goal_rate_all": 0.94,
           "obstacle_hits": 504,
           "off_grid_hits": 722,
-          "train_seconds": 0.041376212146133184
+          "train_seconds": 0.04063149215653539
         },
         {
           "seed": 1,
@@ -2293,7 +4348,7 @@
           "goal_rate_all": 0.952,
           "obstacle_hits": 399,
           "off_grid_hits": 785,
-          "train_seconds": 0.03944833646528423
+          "train_seconds": 0.03963667282368988
         },
         {
           "seed": 2,
@@ -2355,7 +4410,7 @@
           "goal_rate_all": 0.958,
           "obstacle_hits": 437,
           "off_grid_hits": 711,
-          "train_seconds": 0.03960190957877785
+          "train_seconds": 0.037938411929644644
         },
         {
           "seed": 3,
@@ -2417,7 +4472,7 @@
           "goal_rate_all": 0.946,
           "obstacle_hits": 514,
           "off_grid_hits": 835,
-          "train_seconds": 0.043445139250252396
+          "train_seconds": 0.040233079402241856
         },
         {
           "seed": 4,
@@ -2479,7 +4534,7 @@
           "goal_rate_all": 0.956,
           "obstacle_hits": 412,
           "off_grid_hits": 804,
-          "train_seconds": 0.04028700228082016
+          "train_seconds": 0.03875032690120861
         },
         {
           "seed": 5,
@@ -2541,7 +4596,7 @@
           "goal_rate_all": 0.958,
           "obstacle_hits": 489,
           "off_grid_hits": 725,
-          "train_seconds": 0.040697621006984264
+          "train_seconds": 0.03919958369806409
         },
         {
           "seed": 6,
@@ -2603,7 +4658,7 @@
           "goal_rate_all": 0.952,
           "obstacle_hits": 414,
           "off_grid_hits": 840,
-          "train_seconds": 0.04213224886916578
+          "train_seconds": 0.03974442766048014
         },
         {
           "seed": 7,
@@ -2665,7 +4720,7 @@
           "goal_rate_all": 0.956,
           "obstacle_hits": 434,
           "off_grid_hits": 822,
-          "train_seconds": 0.040734125999733806
+          "train_seconds": 0.03802046534838155
         },
         {
           "seed": 8,
@@ -2727,7 +4782,7 @@
           "goal_rate_all": 0.956,
           "obstacle_hits": 433,
           "off_grid_hits": 828,
-          "train_seconds": 0.03999314090469852
+          "train_seconds": 0.03833567880792543
         },
         {
           "seed": 9,
@@ -2789,7 +4844,7 @@
           "goal_rate_all": 0.944,
           "obstacle_hits": 480,
           "off_grid_hits": 754,
-          "train_seconds": 0.0406677543069236
+          "train_seconds": 0.03865446540294215
         }
       ]
     },
@@ -2848,9 +4903,9 @@
           "never": 0
         },
         "train_seconds": {
-          "mean": 0.07176456975284964,
-          "min": 0.0703235796536319,
-          "max": 0.07428707566577941,
+          "mean": 0.06927056999993511,
+          "min": 0.06768240063684061,
+          "max": 0.07009534642565995,
           "never": 0
         },
         "cells": 21
@@ -2916,7 +4971,7 @@
           "goal_rate_all": 0.97,
           "obstacle_hits": 509,
           "off_grid_hits": 736,
-          "train_seconds": 0.07313600549241528
+          "train_seconds": 0.06875124044017866
         },
         {
           "seed": 1,
@@ -2978,7 +5033,7 @@
           "goal_rate_all": 0.976,
           "obstacle_hits": 403,
           "off_grid_hits": 796,
-          "train_seconds": 0.07049079024000093
+          "train_seconds": 0.06958902429323643
         },
         {
           "seed": 2,
@@ -3040,7 +5095,7 @@
           "goal_rate_all": 0.979,
           "obstacle_hits": 441,
           "off_grid_hits": 722,
-          "train_seconds": 0.0703235796536319
+          "train_seconds": 0.06768240063684061
         },
         {
           "seed": 3,
@@ -3102,7 +5157,7 @@
           "goal_rate_all": 0.973,
           "obstacle_hits": 519,
           "off_grid_hits": 844,
-          "train_seconds": 0.07428707566577941
+          "train_seconds": 0.07004369876813143
         },
         {
           "seed": 4,
@@ -3164,7 +5219,7 @@
           "goal_rate_all": 0.978,
           "obstacle_hits": 414,
           "off_grid_hits": 815,
-          "train_seconds": 0.07049641001503915
+          "train_seconds": 0.06938669999362901
         },
         {
           "seed": 5,
@@ -3226,7 +5281,7 @@
           "goal_rate_all": 0.979,
           "obstacle_hits": 497,
           "off_grid_hits": 727,
-          "train_seconds": 0.07183738762978464
+          "train_seconds": 0.0697864763205871
         },
         {
           "seed": 6,
@@ -3288,7 +5343,7 @@
           "goal_rate_all": 0.976,
           "obstacle_hits": 420,
           "off_grid_hits": 848,
-          "train_seconds": 0.0716690908302553
+          "train_seconds": 0.07009534642565995
         },
         {
           "seed": 7,
@@ -3350,7 +5405,7 @@
           "goal_rate_all": 0.978,
           "obstacle_hits": 436,
           "off_grid_hits": 826,
-          "train_seconds": 0.07165521482238546
+          "train_seconds": 0.06984709034441039
         },
         {
           "seed": 8,
@@ -3412,7 +5467,7 @@
           "goal_rate_all": 0.978,
           "obstacle_hits": 438,
           "off_grid_hits": 837,
-          "train_seconds": 0.07159528462216258
+          "train_seconds": 0.06790301302680746
         },
         {
           "seed": 9,
@@ -3474,7 +5529,7 @@
           "goal_rate_all": 0.972,
           "obstacle_hits": 490,
           "off_grid_hits": 760,
-          "train_seconds": 0.07215485855704173
+          "train_seconds": 0.06962070974987
         }
       ]
     },
@@ -3533,9 +5588,9 @@
           "never": 0
         },
         "train_seconds": {
-          "mean": 0.1396979795244988,
-          "min": 0.1342711869510822,
-          "max": 0.17299258819548413,
+          "mean": 0.13040505616809242,
+          "min": 0.12815500266151503,
+          "max": 0.13320964551530778,
           "never": 0
         },
         "cells": 21
@@ -3601,7 +5656,7 @@
           "goal_rate_all": 0.985,
           "obstacle_hits": 517,
           "off_grid_hits": 753,
-          "train_seconds": 0.13804274861468002
+          "train_seconds": 0.13037758960854262
         },
         {
           "seed": 1,
@@ -3663,7 +5718,7 @@
           "goal_rate_all": 0.988,
           "obstacle_hits": 412,
           "off_grid_hits": 812,
-          "train_seconds": 0.1342711869510822
+          "train_seconds": 0.12815500266151503
         },
         {
           "seed": 2,
@@ -3725,7 +5780,7 @@
           "goal_rate_all": 0.9895,
           "obstacle_hits": 449,
           "off_grid_hits": 733,
-          "train_seconds": 0.13479407888371497
+          "train_seconds": 0.12869513360783458
         },
         {
           "seed": 3,
@@ -3787,7 +5842,7 @@
           "goal_rate_all": 0.9865,
           "obstacle_hits": 526,
           "off_grid_hits": 868,
-          "train_seconds": 0.13447366724722087
+          "train_seconds": 0.13203492207685485
         },
         {
           "seed": 4,
@@ -3849,7 +5904,7 @@
           "goal_rate_all": 0.989,
           "obstacle_hits": 419,
           "off_grid_hits": 833,
-          "train_seconds": 0.17299258819548413
+          "train_seconds": 0.1287450460367836
         },
         {
           "seed": 5,
@@ -3911,7 +5966,7 @@
           "goal_rate_all": 0.9895,
           "obstacle_hits": 510,
           "off_grid_hits": 736,
-          "train_seconds": 0.13550162024330348
+          "train_seconds": 0.13073308329330757
         },
         {
           "seed": 6,
@@ -3973,7 +6028,7 @@
           "goal_rate_all": 0.988,
           "obstacle_hits": 435,
           "off_grid_hits": 861,
-          "train_seconds": 0.13840117125073448
+          "train_seconds": 0.13320964551530778
         },
         {
           "seed": 7,
@@ -4035,7 +6090,7 @@
           "goal_rate_all": 0.989,
           "obstacle_hits": 438,
           "off_grid_hits": 844,
-          "train_seconds": 0.13583670562366024
+          "train_seconds": 0.13110853574471548
         },
         {
           "seed": 8,
@@ -4097,7 +6152,7 @@
           "goal_rate_all": 0.989,
           "obstacle_hits": 442,
           "off_grid_hits": 861,
-          "train_seconds": 0.13662520295474678
+          "train_seconds": 0.1296697635552846
         },
         {
           "seed": 9,
@@ -4159,7 +6214,2062 @@
           "goal_rate_all": 0.986,
           "obstacle_hits": 498,
           "off_grid_hits": 776,
-          "train_seconds": 0.13604082528036088
+          "train_seconds": 0.13132183958077803
+        }
+      ]
+    },
+    "3000": {
+      "aggregate": {
+        "seeds": 10,
+        "final_steps": {
+          "mean": 8.0,
+          "min": 8.0,
+          "max": 8.0,
+          "never": 0
+        },
+        "final_return": {
+          "mean": 3.0,
+          "min": 3.0,
+          "max": 3.0,
+          "never": 0
+        },
+        "final_reached": 10,
+        "optimal_from_episode": {
+          "mean": 40.0,
+          "min": 25.0,
+          "max": 58.0,
+          "never": 0
+        },
+        "ma_near_optimal_episode": {
+          "mean": 319.0,
+          "min": 314.0,
+          "max": 324.0,
+          "never": 0
+        },
+        "mean_return_last_100": {
+          "mean": 2.8169999999999997,
+          "min": 2.74,
+          "max": 2.95,
+          "never": 0
+        },
+        "mean_return_all": {
+          "mean": 0.11393333333333336,
+          "min": -0.16966666666666666,
+          "max": 0.327,
+          "never": 0
+        },
+        "optimal_actions": {
+          "mean": 20.9,
+          "min": 20.0,
+          "max": 21.0,
+          "never": 0
+        },
+        "seeds_all_actions_optimal": 9,
+        "seeds_all_paths_optimal": 9,
+        "value_error_mean": {
+          "mean": 1.4590160742483218,
+          "min": 0.6773611170535655,
+          "max": 2.0411609673486315,
+          "never": 0
+        },
+        "train_seconds": {
+          "mean": 0.19098421255475842,
+          "min": 0.18820759339723736,
+          "max": 0.19536995777161792,
+          "never": 0
+        },
+        "cells": 21
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.5963918987787207,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 48,
+          "ma_near_optimal_episode": 320,
+          "mean_return_last_100": 2.77,
+          "mean_return_all": 0.06333333333333334,
+          "goal_rate_all": 0.99,
+          "obstacle_hits": 530,
+          "off_grid_hits": 770,
+          "train_seconds": 0.19105379097163677
+        },
+        {
+          "seed": 1,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.4120790188627383,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 58,
+          "ma_near_optimal_episode": 314,
+          "mean_return_last_100": 2.78,
+          "mean_return_all": 0.22866666666666666,
+          "goal_rate_all": 0.992,
+          "obstacle_hits": 421,
+          "off_grid_hits": 831,
+          "train_seconds": 0.19445171719416976
+        },
+        {
+          "seed": 2,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 0.9731849958564428,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 25,
+          "ma_near_optimal_episode": 315,
+          "mean_return_last_100": 2.87,
+          "mean_return_all": 0.327,
+          "goal_rate_all": 0.993,
+          "obstacle_hits": 455,
+          "off_grid_hits": 743,
+          "train_seconds": 0.18820759339723736
+        },
+        {
+          "seed": 3,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.818453154546734,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 30,
+          "ma_near_optimal_episode": 322,
+          "mean_return_last_100": 2.85,
+          "mean_return_all": -0.16966666666666666,
+          "goal_rate_all": 0.991,
+          "obstacle_hits": 538,
+          "off_grid_hits": 888,
+          "train_seconds": 0.18955191684653983
+        },
+        {
+          "seed": 4,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.5639490407797578,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 42,
+          "ma_near_optimal_episode": 319,
+          "mean_return_last_100": 2.85,
+          "mean_return_all": 0.15833333333333333,
+          "goal_rate_all": 0.9926666666666667,
+          "obstacle_hits": 427,
+          "off_grid_hits": 855,
+          "train_seconds": 0.19536995777161792
+        },
+        {
+          "seed": 5,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.1733651249828045,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 40,
+          "ma_near_optimal_episode": 316,
+          "mean_return_last_100": 2.75,
+          "mean_return_all": 0.15933333333333333,
+          "goal_rate_all": 0.993,
+          "obstacle_hits": 524,
+          "off_grid_hits": 758,
+          "train_seconds": 0.1891012191772461
+        },
+        {
+          "seed": 6,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 0.6773611170535655,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 41,
+          "ma_near_optimal_episode": 323,
+          "mean_return_last_100": 2.8,
+          "mean_return_all": 0.05,
+          "goal_rate_all": 0.992,
+          "obstacle_hits": 445,
+          "off_grid_hits": 881,
+          "train_seconds": 0.1888274042867124
+        },
+        {
+          "seed": 7,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.6907254227767692,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 39,
+          "ma_near_optimal_episode": 318,
+          "mean_return_last_100": 2.74,
+          "mean_return_all": 0.12833333333333333,
+          "goal_rate_all": 0.9926666666666667,
+          "obstacle_hits": 446,
+          "off_grid_hits": 863,
+          "train_seconds": 0.18824169517029077
+        },
+        {
+          "seed": 8,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 20,
+            "optimal_paths": 20,
+            "reaches_goal": 21,
+            "value_error_mean": 2.0411609673486315,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 42,
+          "ma_near_optimal_episode": 319,
+          "mean_return_last_100": 2.81,
+          "mean_return_all": 0.11033333333333334,
+          "goal_rate_all": 0.9926666666666667,
+          "obstacle_hits": 445,
+          "off_grid_hits": 890,
+          "train_seconds": 0.19482808536849916
+        },
+        {
+          "seed": 9,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.6434900014970522,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 35,
+          "ma_near_optimal_episode": 324,
+          "mean_return_last_100": 2.95,
+          "mean_return_all": 0.08366666666666667,
+          "goal_rate_all": 0.9906666666666667,
+          "obstacle_hits": 514,
+          "off_grid_hits": 792,
+          "train_seconds": 0.19020874536363408
+        }
+      ]
+    },
+    "4000": {
+      "aggregate": {
+        "seeds": 10,
+        "final_steps": {
+          "mean": 8.0,
+          "min": 8.0,
+          "max": 8.0,
+          "never": 0
+        },
+        "final_return": {
+          "mean": 3.0,
+          "min": 3.0,
+          "max": 3.0,
+          "never": 0
+        },
+        "final_reached": 10,
+        "optimal_from_episode": {
+          "mean": 40.0,
+          "min": 25.0,
+          "max": 58.0,
+          "never": 0
+        },
+        "ma_near_optimal_episode": {
+          "mean": 319.0,
+          "min": 314.0,
+          "max": 324.0,
+          "never": 0
+        },
+        "mean_return_last_100": {
+          "mean": 2.795,
+          "min": 2.46,
+          "max": 3.0,
+          "never": 0
+        },
+        "mean_return_all": {
+          "mean": 0.784925,
+          "min": 0.576,
+          "max": 0.9495,
+          "never": 0
+        },
+        "optimal_actions": {
+          "mean": 20.9,
+          "min": 20.0,
+          "max": 21.0,
+          "never": 0
+        },
+        "seeds_all_actions_optimal": 9,
+        "seeds_all_paths_optimal": 9,
+        "value_error_mean": {
+          "mean": 1.4006169651659885,
+          "min": 0.6207276084628703,
+          "max": 2.0137787682183603,
+          "never": 0
+        },
+        "train_seconds": {
+          "mean": 0.25298186849686316,
+          "min": 0.24878804996842518,
+          "max": 0.2565991199808195,
+          "never": 0
+        },
+        "cells": 21
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.543490625091076,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 48,
+          "ma_near_optimal_episode": 320,
+          "mean_return_last_100": 2.46,
+          "mean_return_all": 0.73725,
+          "goal_rate_all": 0.9925,
+          "obstacle_hits": 548,
+          "off_grid_hits": 787,
+          "train_seconds": 0.25111666962038726
+        },
+        {
+          "seed": 1,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.30375261759814,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 58,
+          "ma_near_optimal_episode": 314,
+          "mean_return_last_100": 2.62,
+          "mean_return_all": 0.87125,
+          "goal_rate_all": 0.994,
+          "obstacle_hits": 434,
+          "off_grid_hits": 847,
+          "train_seconds": 0.24878804996842518
+        },
+        {
+          "seed": 2,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 0.880348637836726,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 25,
+          "ma_near_optimal_episode": 315,
+          "mean_return_last_100": 2.83,
+          "mean_return_all": 0.9495,
+          "goal_rate_all": 0.99475,
+          "obstacle_hits": 462,
+          "off_grid_hits": 763,
+          "train_seconds": 0.24944322044029832
+        },
+        {
+          "seed": 3,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.7778046350061376,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 30,
+          "ma_near_optimal_episode": 322,
+          "mean_return_last_100": 2.91,
+          "mean_return_all": 0.576,
+          "goal_rate_all": 0.99325,
+          "obstacle_hits": 545,
+          "off_grid_hits": 908,
+          "train_seconds": 0.256168645049911
+        },
+        {
+          "seed": 4,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.545374820652145,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 42,
+          "ma_near_optimal_episode": 319,
+          "mean_return_last_100": 2.63,
+          "mean_return_all": 0.816,
+          "goal_rate_all": 0.9945,
+          "obstacle_hits": 432,
+          "off_grid_hits": 885,
+          "train_seconds": 0.250557258608751
+        },
+        {
+          "seed": 5,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.0907066888799672,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 40,
+          "ma_near_optimal_episode": 316,
+          "mean_return_last_100": 2.98,
+          "mean_return_all": 0.82,
+          "goal_rate_all": 0.99475,
+          "obstacle_hits": 538,
+          "off_grid_hits": 774,
+          "train_seconds": 0.2565991199808195
+        },
+        {
+          "seed": 6,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 0.6207276084628703,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 41,
+          "ma_near_optimal_episode": 323,
+          "mean_return_last_100": 2.89,
+          "mean_return_all": 0.74175,
+          "goal_rate_all": 0.994,
+          "obstacle_hits": 451,
+          "off_grid_hits": 896,
+          "train_seconds": 0.2547374548157677
+        },
+        {
+          "seed": 7,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.627184184117941,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 39,
+          "ma_near_optimal_episode": 318,
+          "mean_return_last_100": 2.79,
+          "mean_return_all": 0.7905,
+          "goal_rate_all": 0.9945,
+          "obstacle_hits": 454,
+          "off_grid_hits": 890,
+          "train_seconds": 0.2546985345543362
+        },
+        {
+          "seed": 8,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 20,
+            "optimal_paths": 20,
+            "reaches_goal": 21,
+            "value_error_mean": 2.0137787682183603,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 42,
+          "ma_near_optimal_episode": 319,
+          "mean_return_last_100": 2.84,
+          "mean_return_all": 0.7735,
+          "goal_rate_all": 0.9945,
+          "obstacle_hits": 451,
+          "off_grid_hits": 917,
+          "train_seconds": 0.2555090109235607
+        },
+        {
+          "seed": 9,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.6030010657965217,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 35,
+          "ma_near_optimal_episode": 324,
+          "mean_return_last_100": 3.0,
+          "mean_return_all": 0.7735,
+          "goal_rate_all": 0.993,
+          "obstacle_hits": 527,
+          "off_grid_hits": 804,
+          "train_seconds": 0.2522007210063748
+        }
+      ]
+    },
+    "5000": {
+      "aggregate": {
+        "seeds": 10,
+        "final_steps": {
+          "mean": 8.0,
+          "min": 8.0,
+          "max": 8.0,
+          "never": 0
+        },
+        "final_return": {
+          "mean": 3.0,
+          "min": 3.0,
+          "max": 3.0,
+          "never": 0
+        },
+        "final_reached": 10,
+        "optimal_from_episode": {
+          "mean": 40.0,
+          "min": 25.0,
+          "max": 58.0,
+          "never": 0
+        },
+        "ma_near_optimal_episode": {
+          "mean": 319.0,
+          "min": 314.0,
+          "max": 324.0,
+          "never": 0
+        },
+        "mean_return_last_100": {
+          "mean": 2.7649999999999997,
+          "min": 2.57,
+          "max": 2.96,
+          "never": 0
+        },
+        "mean_return_all": {
+          "mean": 1.1889,
+          "min": 1.0186,
+          "max": 1.3264,
+          "never": 0
+        },
+        "optimal_actions": {
+          "mean": 20.9,
+          "min": 20.0,
+          "max": 21.0,
+          "never": 0
+        },
+        "seeds_all_actions_optimal": 9,
+        "seeds_all_paths_optimal": 9,
+        "value_error_mean": {
+          "mean": 1.3437069140212259,
+          "min": 0.5773940437571999,
+          "max": 2.0052016375329447,
+          "never": 0
+        },
+        "train_seconds": {
+          "mean": 0.31441896253381857,
+          "min": 0.3092193233896978,
+          "max": 0.32077772909542546,
+          "never": 0
+        },
+        "cells": 21
+      },
+      "runs": [
+        {
+          "seed": 0,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.5238289670323741,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 48,
+          "ma_near_optimal_episode": 320,
+          "mean_return_last_100": 2.75,
+          "mean_return_all": 1.1518,
+          "goal_rate_all": 0.994,
+          "obstacle_hits": 561,
+          "off_grid_hits": 804,
+          "train_seconds": 0.3171662292443216
+        },
+        {
+          "seed": 1,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.1363037745688793,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 58,
+          "ma_near_optimal_episode": 314,
+          "mean_return_last_100": 2.79,
+          "mean_return_all": 1.2606,
+          "goal_rate_all": 0.9952,
+          "obstacle_hits": 440,
+          "off_grid_hits": 867,
+          "train_seconds": 0.31307239370653406
+        },
+        {
+          "seed": 2,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 0.8029683459690811,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 25,
+          "ma_near_optimal_episode": 315,
+          "mean_return_last_100": 2.63,
+          "mean_return_all": 1.3264,
+          "goal_rate_all": 0.9958,
+          "obstacle_hits": 470,
+          "off_grid_hits": 779,
+          "train_seconds": 0.31115456647239625
+        },
+        {
+          "seed": 3,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.7393206622209287,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 30,
+          "ma_near_optimal_episode": 322,
+          "mean_return_last_100": 2.96,
+          "mean_return_all": 1.0186,
+          "goal_rate_all": 0.9946,
+          "obstacle_hits": 554,
+          "off_grid_hits": 930,
+          "train_seconds": 0.31346550543094054
+        },
+        {
+          "seed": 4,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.4909534607580934,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 42,
+          "ma_near_optimal_episode": 319,
+          "mean_return_last_100": 2.9,
+          "mean_return_all": 1.2162,
+          "goal_rate_all": 0.9956,
+          "obstacle_hits": 436,
+          "off_grid_hits": 912,
+          "train_seconds": 0.3092193233896978
+        },
+        {
+          "seed": 5,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.0363551283283379,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 40,
+          "ma_near_optimal_episode": 316,
+          "mean_return_last_100": 2.57,
+          "mean_return_all": 1.2126,
+          "goal_rate_all": 0.9958,
+          "obstacle_hits": 555,
+          "off_grid_hits": 786,
+          "train_seconds": 0.31338267552200705
+        },
+        {
+          "seed": 6,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 0.5773940437571999,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 41,
+          "ma_near_optimal_episode": 323,
+          "mean_return_last_100": 2.73,
+          "mean_return_all": 1.159,
+          "goal_rate_all": 0.9952,
+          "obstacle_hits": 455,
+          "off_grid_hits": 916,
+          "train_seconds": 0.3174995769513771
+        },
+        {
+          "seed": 7,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.557020033992377,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 39,
+          "ma_near_optimal_episode": 318,
+          "mean_return_last_100": 2.7,
+          "mean_return_all": 1.1776,
+          "goal_rate_all": 0.9956,
+          "obstacle_hits": 462,
+          "off_grid_hits": 928,
+          "train_seconds": 0.3160332517581992
+        },
+        {
+          "seed": 8,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 20,
+            "optimal_paths": 20,
+            "reaches_goal": 21,
+            "value_error_mean": 2.0052016375329447,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 42,
+          "ma_near_optimal_episode": 319,
+          "mean_return_last_100": 2.76,
+          "mean_return_all": 1.1788,
+          "goal_rate_all": 0.9956,
+          "obstacle_hits": 458,
+          "off_grid_hits": 940,
+          "train_seconds": 0.31241837376728654
+        },
+        {
+          "seed": 9,
+          "final_eval": {
+            "steps": 8,
+            "return": 3.0,
+            "reached_goal": true,
+            "path": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "policy": {
+            "cells": 21,
+            "optimal_actions": 21,
+            "optimal_paths": 21,
+            "reaches_goal": 21,
+            "value_error_mean": 1.5677230860520424,
+            "value_error_start": 3.375077994860476e-14
+          },
+          "optimal_from_episode": 35,
+          "ma_near_optimal_episode": 324,
+          "mean_return_last_100": 2.86,
+          "mean_return_all": 1.1874,
+          "goal_rate_all": 0.9944,
+          "obstacle_hits": 538,
+          "off_grid_hits": 816,
+          "train_seconds": 0.32077772909542546
         }
       ]
     }
