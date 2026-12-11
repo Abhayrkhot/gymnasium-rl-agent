@@ -12,6 +12,7 @@ those smarter agents with the same `make()` / `reset()` / `step()` loop, then ta
 * **Grid world (custom env)**: a 5 x 5 grid-world environment written against the same API, and a tabular
   Q-learning agent that learns to reach the goal around three obstacles. It is trained with 500, 1,000,
   2,000, 3,000, 4,000 and 5,000 episodes and the six are compared ([results](#grid-world-q-learning)).
+  **[Live demo](https://abhayrkhot.github.io/gymnasium-rl-agent/)**: train it in your browser and watch it learn.
 
 | random policy | trained agent (Dueling Double DQN, 3-step) |
 |---|---|
@@ -25,6 +26,32 @@ Both clips start from the same state (reset seed 10000). Regenerate them with `p
 A custom Gymnasium environment (`GridWorld-v0`, `rl_agent/gridworld.py`) and a tabular Q-learning agent
 (`rl_agent/q_learning.py`). The agent learns by trial and error to cross a 5 x 5 grid from (0, 0) to (4, 4)
 without stepping onto three obstacles.
+
+### Live demo
+
+**[Open the interactive demo](https://abhayrkhot.github.io/gymnasium-rl-agent/)**. It trains the agent in your browser. Pick 500 to 5,000
+episodes and a seed, press Train, and watch the Q-table fill in, the return curve climb and the greedy path
+drop to 8 steps. Then click any cell to watch the greedy agent walk from there. The page (`docs/`) is a
+JavaScript port of `gridworld.py` and `q_learning.py`. `tests/test_web_demo.py` runs it under Node.js and
+checks it against the Python code: every transition, the Q update, the epsilon schedule, the greedy policy
+and its score.
+
+![The greedy agent after 1, 15, 40 and 1,000 training episodes](results/gridworld/greedy_agent.gif)
+
+The GIF is the Python agent (seed 0, 1,000 episodes) stopped after 1, 15, 40 and 1,000 episodes. Each cell's
+four triangles are its Q-values for Up, Down, Left and Right (red below 0, blue above), and the arrows are the
+greedy actions. After 1 episode the greedy agent tries to leave the grid at S on every step. After 15 it walks
+in a loop. From episode 40 on it takes the 8-step shortest path.
+
+Run it locally:
+
+```bash
+python -m http.server 8000 --directory docs        # then open http://localhost:8000
+python -m rl_agent.gridworld_demo                  # the Python agent, replayed in the terminal
+python -m rl_agent.gridworld_demo --gif results/gridworld/greedy_agent.gif   # regenerate the GIF
+```
+
+### Environment, agent and evaluation
 
 ```
 S . . . .     S  start (0, 0)               reward per step
@@ -259,6 +286,8 @@ python -m rl_agent.evaluate results/lunarlander/dqn_plus/seed2/best.pt --render 
 python -m rl_agent.record results/lunarlander/ppo/seed1/best.pt --out landing.gif
 python -m rl_agent.q_learning --episodes 500                  # tabular Q-learning on the grid world
 python -m rl_agent.gridworld_experiment                       # 500 to 5,000 episodes (about 30 s)
+python -m rl_agent.gridworld_demo                             # watch the grid-world agent in the terminal
+python -m http.server 8000 --directory docs                   # the browser demo at http://localhost:8000
 pytest -q
 ```
 
@@ -329,10 +358,13 @@ rl_agent/
   q_learning.py    QLearningAgent (tabular, epsilon-greedy), training loop, greedy evaluation
   gridworld_experiment.py  500 to 5,000 episodes x 10 seeds + ablation, summary tables
   gridworld_plots.py       reward, moving-average, evaluation-steps and policy figures
+  gridworld_demo.py        replay the greedy agent in the terminal or as a GIF
+docs/                  the browser demo (GitHub Pages): gridworld.js is the env + agent port, app.js the page
 tests/test_agent.py  buffer, epsilon, terminated vs truncated targets, n-step returns, dueling head,
                      space checks, DQN and PPO train/save/load
 tests/test_gridworld.py  env checker, every reward case, 50-step truncation, planners, Q update,
                          epsilon schedules, training reaches the 8-step path, save/load
+tests/test_web_demo.py   runs docs/gridworld.js under Node.js and checks it against the Python env and agent
 results/cartpole/      CartPole benchmark (checkpoints, metrics, plots, summary)
 results/lunarlander/   LunarLander benchmark, comparison plot, GIFs
 results/gridworld/     grid-world comparison (summary, per-episode curves, Q-tables, figures)

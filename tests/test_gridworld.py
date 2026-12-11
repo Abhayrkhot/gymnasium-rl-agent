@@ -131,3 +131,24 @@ def test_fixed_schedule_runs_share_their_opening_episodes():
     _, short = train(100, seed=3, config=config)
     _, long = train(200, seed=3, config=config)
     assert long["history"]["return"][:100] == short["history"]["return"]
+
+
+def test_on_episode_callback_sees_every_episode_and_changes_nothing():
+    seen = []
+    _agent, with_cb = train(60, seed=1, on_episode=lambda n, agent: seen.append((n, agent.q.copy())))
+    _agent, without = train(60, seed=1)
+    assert [n for n, _q in seen] == list(range(1, 61))
+    assert with_cb["history"] == without["history"] and with_cb["evals"] == without["evals"]
+    assert not np.array_equal(seen[0][1], seen[-1][1])
+
+
+def test_demo_snapshots_and_terminal_replay(capsys):
+    from rl_agent.gridworld_demo import snapshot_agents, terminal_demo
+
+    copies, result = snapshot_agents(300, seed=0, at=(1, 15, 999))
+    assert list(copies) == [1, 15, 300]  # 999 is past the budget; the last episode is always kept
+    terminal_demo(copies, delay=0)
+    out = capsys.readouterr().out
+    assert "After 1 training episode: greedy agent, step 0" in out
+    assert out.count("=> ") == 3
+    assert f"=> reaches G in {result['final_eval']['steps']} steps" in out

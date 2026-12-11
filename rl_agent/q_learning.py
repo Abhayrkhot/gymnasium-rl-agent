@@ -130,13 +130,14 @@ def train(
     seed: int = 0,
     config: QLearningConfig | None = None,
     log: Callable[[str], None] | None = None,
+    on_episode: Callable[[int, QLearningAgent], None] | None = None,
 ) -> tuple[QLearningAgent, dict]:
     """Train for ``episodes`` episodes from (0, 0).
 
     After every training episode the greedy policy is rolled out once from the start to
     measure how many steps it needs to reach the goal (the env is deterministic, so one
     rollout is exact; a policy that never gets there is cut off at 50 steps). Per-episode
-    records come back as one list per field.
+    records come back as one list per field. ``on_episode(n, agent)`` runs after episode n.
     """
     env = gym.make(ENV_ID)
     grid: GridWorldEnv = env.unwrapped
@@ -168,6 +169,8 @@ def train(
         g = greedy_episode(env, agent)
         for k in evals:
             evals[k].append(g[k])
+        if on_episode:
+            on_episode(ep + 1, agent)  # e.g. to snapshot the Q-table; uses no randomness
         if log and (ep + 1) % max(1, episodes // 5) == 0:
             recent = history["return"][-100:]
             log(f"episode {ep + 1:>5}  eps {eps:.3f}  mean return (last {len(recent)}) "
