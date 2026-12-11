@@ -1,7 +1,7 @@
 [project]
 name = "gymnasium-rl-agent"
 version = "0.1.0"
-description = "DQN and PPO agents for Gymnasium environments, built from the Gymnasium Basic Usage guide"
+description = "DQN, PPO and tabular Q-learning agents for Gymnasium environments, including a custom grid world"
 requires-python = ">=3.10"
 dependencies = [
     "gymnasium[classic-control,box2d]>=1.1",

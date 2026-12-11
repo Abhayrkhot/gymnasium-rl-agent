@@ -1,4 +1,4 @@
-"""DQN agent built on the Gymnasium API."""
+"""Reinforcement learning agents built on the Gymnasium API."""
 
 from rl_agent.agent import DQNAgent, DQNConfig
 

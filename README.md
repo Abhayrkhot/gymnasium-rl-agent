@@ -9,6 +9,9 @@ those smarter agents with the same `make()` / `reset()` / `step()` loop, then ta
 * **LunarLander-v3**: three agents learn to land a spacecraft between the flags. They are a Double DQN, a
   Dueling Double DQN with 3-step returns, and PPO on 16 vector environments. All 9 runs (3 algorithms x 3
   seeds) solve it.
+* **Grid world (custom env)**: a 5 x 5 grid-world environment written against the same API, and a tabular
+  Q-learning agent that learns to reach the goal around three obstacles. It is trained with 500, 1,000 and
+  2,000 episodes and the three are compared ([results](#grid-world-q-learning)).
 
 | random policy | trained agent (Dueling Double DQN, 3-step) |
 |---|---|
@@ -16,6 +19,144 @@ those smarter agents with the same `make()` / `reset()` / `step()` loop, then ta
 | crashes after 66 steps, return -129.9 | lands between the flags in 150 steps, return 286.3 |
 
 Both clips start from the same state (reset seed 10000). Regenerate them with `python -m rl_agent.record`.
+
+## Grid world Q-learning
+
+A custom Gymnasium environment (`GridWorld-v0`, `rl_agent/gridworld.py`) and a tabular Q-learning agent
+(`rl_agent/q_learning.py`). The agent learns by trial and error to cross a 5 x 5 grid from (0, 0) to (4, 4)
+without stepping onto three obstacles.
+
+```
+S . . . .     S  start (0, 0)               reward per step
+. # . . .     G  goal (4, 4)                  +10  move onto the goal (the episode ends)
+. . . # .     #  obstacles (1,1) (2,3) (3,1)   -1  any other valid move
+. # . . .                                      -5  bump into an obstacle (the agent stays put)
+. . . . G                                      -5  try to leave the grid (the agent stays put)
+```
+
+| | |
+|---|---|
+| state | the agent's cell, `Discrete(25)`: index row x 5 + col, row 0 at the top |
+| actions | `Discrete(4)`: 0 Up, 1 Down, 2 Left, 3 Right |
+| episode end | reaching the goal (`terminated`) or 50 steps (`truncated`). The env is registered with `max_episode_steps=50`, so `gym.make` adds the `TimeLimit` wrapper. |
+| best possible episode | 8 moves, return 7 x (-1) + 10 = **+3** |
+
+The move onto the goal earns +10 in place of the -1. Counting it as -1 + 10 instead would lower every return
+by 1 and change nothing else.
+
+**Agent.** A 25 x 4 table of action values Q(s, a), initialised to 0. After every step it applies the
+Q-learning update Q(s, a) += alpha (r + gamma max Q(s', .) - Q(s, a)), with alpha 0.1 and gamma 0.99. The
+bootstrap term is dropped when the step reached the goal and kept when the 50-step limit cut the episode
+short (the same terminated vs truncated rule as the DQN agents below). It acts epsilon-greedily. Epsilon
+decays linearly from 1.0 to 0.01 over the first half of the training episodes, and ties between equal
+Q-values break at random. Every reward is negative except the goal's, so an all-zero table is optimistic:
+untried actions look better than tried ones, which pushes the agent to explore.
+
+**Evaluation.**
+
+* After every training episode the greedy policy (epsilon 0) is rolled out once from (0, 0) and its step
+  count is recorded. The env is deterministic, so one rollout is exact. A policy that never reaches the goal
+  is cut off at 50 steps.
+* After training, the greedy policy is also rolled out from every one of the 21 free cells and compared with
+  the shortest path found by breadth-first search. Each cell's greedy action is checked against the true
+  optimal values Q*, computed by value iteration on the known model. Q* is only used for this check; the
+  agent never sees it.
+
+### Results: 500 vs 1,000 vs 2,000 episodes (10 seeds each, Apple M4 CPU)
+
+Each cell shows the mean over seeds 0-9, with the range in brackets.
+
+| | 500 episodes | 1,000 episodes | 2,000 episodes |
+|---|---|---|---|
+| epsilon decays over | episodes 1-250 | episodes 1-500 | episodes 1-1,000 |
+| greedy run from (0, 0) after training | 8 steps, return +3 | 8 steps, return +3 | 8 steps, return +3 |
+| seeds that reach the goal on a shortest path | 10/10 | 10/10 | 10/10 |
+| greedy path from (0, 0) optimal from episode | 40 (25 to 58) | 34 (26 to 40) | 39 (30 to 51) |
+| 100-episode moving average first >= +2.5 | 319 (314 to 324) | 559 (544 to 568) | 1,041 (1,014 to 1,064) |
+| mean episode reward, last 100 episodes | +2.81 (+2.72 to +2.98) | +2.77 (+2.61 to +2.86) | +2.82 (+2.70 to +2.94) |
+| mean episode reward, all episodes | -13.4 (-15.0 to -12.2) | -13.1 (-14.1 to -12.3) | -13.1 (-14.0 to -12.6) |
+| seeds with a shortest-path move in all 21 cells | 9/10 | 9/10 | **10/10** |
+| mean abs error of max Q vs V* (21 cells) | 1.654 (0.990 to 2.190) | 0.383 (0.169 to 0.928) | **0.014** (0.001 to 0.066) |
+| training time per run | 44 ms | 82 ms | 167 ms |
+
+**Reward per episode** (the total, or cumulative, reward collected in each training episode) and its
+100-episode moving average, seed 0:
+
+![Reward per training episode](results/gridworld/rewards_per_episode.png)
+
+**100-episode moving average**, all 10 seeds per budget:
+
+![100-episode moving average](results/gridworld/moving_average.png)
+
+**Steps to reach the goal during evaluation**, from the greedy rollout after each training episode:
+
+![Evaluation steps](results/gridworld/eval_steps.png)
+
+**Learned policies.** Each budget's worst seed (fewest optimal cells, then largest value error), next to the
+optimum. The number in each cell is max Q(s, a):
+
+![Learned policies](results/gridworld/policies.png)
+
+What the numbers say:
+
+* **All three budgets learn the optimal route.** All 30 runs end with a greedy policy that walks from
+  (0, 0) to the goal in 8 steps for +3, the best possible return. The route is found early: the greedy path
+  from the start is optimal from episode 25 to 58 in every run, well before epsilon finishes decaying, and it
+  stays optimal for the rest of training.
+* **The moving average follows the exploration schedule, not the budget.** Epsilon decays over the first half
+  of each budget, and the 100-episode moving average first reaches +2.5 shortly after that point (episode 319,
+  559 and 1,041 on average). It then levels off at about +2.8 rather than +3, because epsilon stays at 0.01
+  and an occasional random step bumps a wall. Each budget spends the same share of its episodes exploring,
+  so each averages about -13 per episode over the whole run.
+* **The longer runs learn a better Q-table away from the route.** At 500 and 1,000 episodes, one seed in
+  ten points the wrong way in one cell: (1, 0) says Up instead of Down. From there it still reaches the goal,
+  in 9 moves instead of 7. At 2,000 episodes all ten seeds pick a shortest-path move in all 21 cells. The
+  learned values also move toward the true optimum: the mean error in max Q drops from 1.65 to 0.38 to 0.014.
+  On the route itself the values are exact in every run (error below 1e-10 at the start cell).
+* **That gain comes from exploring longer, not from more episodes as such.** In an ablation, epsilon decays
+  over the first 250 episodes for every budget. With the same seed, the 1,000- and 2,000-episode runs then
+  repeat the 500-episode run exactly for its first 500 episodes and add only near-greedy episodes after it.
+  Those raise the average reward over the run, but the Q-table barely improves, and seed 8's wrong cell
+  stays wrong at every budget. An agent that follows its route almost never visits the cells off it:
+
+  | epsilon decays over episodes 1-250 for every budget | 500 episodes | 1,000 episodes | 2,000 episodes |
+  |---|---|---|---|
+  | mean episode reward, all episodes | -13.4 | -5.3 | -1.2 |
+  | seeds with a shortest-path move in all 21 cells | 9/10 | 9/10 | 9/10 |
+  | mean abs error of max Q vs V* | 1.654 | 1.623 | 1.533 |
+
+Full tables for both schedules: `results/gridworld/summary.md`. Per-episode records are in
+`results/gridworld/curves.npz` and the learned Q-tables in `results/gridworld/q_tables.npz`.
+
+Reproduce (about 10 s for 3 budgets x 10 seeds plus the ablation, then the figures):
+
+```bash
+python -m rl_agent.gridworld_experiment
+python -m rl_agent.q_learning --episodes 1000      # one run: prints its greedy path and the policy grid
+```
+
+```
+greedy run from (0, 0): 8 steps, return +3, reached the goal
+path: (0,0) -> (0,1) -> (0,2) -> (1,2) -> (2,2) -> (3,2) -> (3,3) -> (3,4) -> (4,4)
+greedy action is a shortest-path move in 21/21 cells; shortest path from 21/21 start cells
+
+policy (^=Up, v=Down, <=Left, >=Right)
+> > v v v
+v # v > v
+> > v # v
+v # > > v
+> > > > G
+```
+
+| RL concept | Where it is in the code |
+|---|---|
+| environment | `GridWorldEnv(gym.Env)` with `reset()`, `step()` and an `"ansi"` `render()`; registered as `GridWorld-v0` and passes `gymnasium.utils.env_checker.check_env` |
+| state | `observation_space = Discrete(25)`; the observation is the cell index |
+| action | `action_space = Discrete(4)`, moves in `ACTION_DELTAS` |
+| reward | `GridWorldEnv.transition`: +10 goal, -1 move, -5 obstacle, -5 off the grid |
+| policy | epsilon-greedy over the Q-table while training (`QLearningAgent.act`), greedy for evaluation (`QLearningAgent.greedy`) |
+| Q-learning | `QLearningAgent.update` |
+| episode end | `terminated` at the goal, `truncated` by `TimeLimit` at 50 steps |
 
 ## LunarLander-v3 results (measured on an Apple M4 CPU)
 
@@ -104,6 +245,8 @@ python -m rl_agent.train --env LunarLander-v3 --algo dqn_plus    # upgraded DQN 
 python -m rl_agent.evaluate results/lunarlander/ppo/seed1/best.pt                 # score a checkpoint
 python -m rl_agent.evaluate results/lunarlander/dqn_plus/seed2/best.pt --render --episodes 3
 python -m rl_agent.record results/lunarlander/ppo/seed1/best.pt --out landing.gif
+python -m rl_agent.q_learning --episodes 500                  # tabular Q-learning on the grid world
+python -m rl_agent.gridworld_experiment                       # 500 vs 1,000 vs 2,000 episodes (about 10 s)
 pytest -q
 ```
 
@@ -170,8 +313,15 @@ rl_agent/
   record.py        save an episode as a GIF
   benchmark.py     algorithms x seeds in parallel + random baseline + summary table and plots
   plots.py         learning-curve and comparison figures
+  gridworld.py     GridWorldEnv (5 x 5, registered as GridWorld-v0), BFS shortest paths, value iteration
+  q_learning.py    QLearningAgent (tabular, epsilon-greedy), training loop, greedy evaluation
+  gridworld_experiment.py  500 / 1,000 / 2,000 episodes x 10 seeds + ablation, summary tables
+  gridworld_plots.py       reward, moving-average, evaluation-steps and policy figures
 tests/test_agent.py  buffer, epsilon, terminated vs truncated targets, n-step returns, dueling head,
                      space checks, DQN and PPO train/save/load
+tests/test_gridworld.py  env checker, every reward case, 50-step truncation, planners, Q update,
+                         epsilon schedules, training reaches the 8-step path, save/load
 results/cartpole/      CartPole benchmark (checkpoints, metrics, plots, summary)
 results/lunarlander/   LunarLander benchmark, comparison plot, GIFs
+results/gridworld/     grid-world comparison (summary, per-episode curves, Q-tables, figures)
 ```
