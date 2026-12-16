@@ -9,14 +9,21 @@ const WATCH_STEP_MS = 125;
 const GREEDY_STEP_MS = 260;
 const fmtInt = new Intl.NumberFormat("en-US");
 
-// Python results for the same budgets (10 seeds each), from results/gridworld/summary.json.
+// Python results for the same budgets (10 seeds each): 10 to 50 episodes from
+// results/gridworld/short/summary.json, 500 to 5,000 from results/gridworld/summary.json.
+// reached: seeds whose greedy agent gets from S to G after training. optFrom and ma are null when
+// that never happens in a run that short.
 const PYTHON_RESULTS = {
-  500: { optFrom: "25 to 58", ma: 319, allOpt: 9, valueError: "1.7" },
-  1000: { optFrom: "26 to 40", ma: 559, allOpt: 9, valueError: "0.38" },
-  2000: { optFrom: "30 to 51", ma: 1041, allOpt: 10, valueError: "0.014" },
-  3000: { optFrom: "28 to 61", ma: 1524, allOpt: 10, valueError: "0.0056" },
-  4000: { optFrom: "27 to 61", ma: 2006, allOpt: 10, valueError: "0.000048" },
-  5000: { optFrom: "25 to 61", ma: 2506, allOpt: 10, valueError: "0.0000016" },
+  10: { reached: 0, optFrom: null, ma: null, allOpt: 0, valueError: "6.7" },
+  20: { reached: 0, optFrom: null, ma: null, allOpt: 0, valueError: "6.7" },
+  30: { reached: 3, optFrom: "29 to 30 in those 3", ma: null, allOpt: 0, valueError: "6.5" },
+  50: { reached: 4, optFrom: "49 to 50 in those 4", ma: null, allOpt: 2, valueError: "5.9" },
+  500: { reached: 10, optFrom: "25 to 58", ma: 319, allOpt: 9, valueError: "1.7" },
+  1000: { reached: 10, optFrom: "26 to 40", ma: 559, allOpt: 9, valueError: "0.38" },
+  2000: { reached: 10, optFrom: "30 to 51", ma: 1041, allOpt: 10, valueError: "0.014" },
+  3000: { reached: 10, optFrom: "28 to 61", ma: 1524, allOpt: 10, valueError: "0.0056" },
+  4000: { reached: 10, optFrom: "27 to 61", ma: 2006, allOpt: 10, valueError: "0.000048" },
+  5000: { reached: 10, optFrom: "25 to 61", ma: 2506, allOpt: 10, valueError: "0.0000016" },
 };
 
 const qStar = G.optimalQValues(G.DEFAULT_CONFIG.gamma);
@@ -462,9 +469,16 @@ function renderStatus() {
 function renderPyRef() {
   const b = ui.trainer.episodes;
   const p = PYTHON_RESULTS[b];
-  $("pyref").innerHTML = `The Python version with ${fmtInt.format(b)} episodes (10 seeds): greedy path optimal from episode ${p.optFrom}; `
-    + `100-episode average first at or above 2.5 around episode ${fmtInt.format(p.ma)}; ${p.allOpt} of 10 seeds pick a shortest-path move in all 21 cells; `
-    + `mean value error ${p.valueError}. A seed here does not repeat the Python run with the same number, because the browser uses a different random number generator.`;
+  if (!p) {
+    $("pyref").textContent = "";
+    return;
+  }
+  const facts = [`the greedy agent gets from S to G in ${p.reached} of 10 seeds`];
+  if (p.optFrom) facts.push(`its path is optimal from episode ${p.optFrom}`);
+  facts.push(p.ma ? `the 100-episode average first reaches 2.5 around episode ${fmtInt.format(p.ma)}` : "the average return never reaches 2.5");
+  facts.push(`${p.allOpt} of 10 seeds pick a shortest-path move in all 21 cells`, `mean value error ${p.valueError}`);
+  $("pyref").innerHTML = `The Python version with ${fmtInt.format(b)} episodes (10 seeds): ${facts.join("; ")}. `
+    + "A seed here does not repeat the Python run with the same number, because the browser uses a different random number generator.";
 }
 
 function renderQTable() {

@@ -29,7 +29,7 @@ without stepping onto three obstacles.
 
 ### Live demo
 
-**[Open the interactive demo](https://abhayrkhot.github.io/gymnasium-rl-agent/)**. It trains the agent in your browser. Pick 500 to 5,000
+**[Open the interactive demo](https://abhayrkhot.github.io/gymnasium-rl-agent/)**. It trains the agent in your browser. Pick 10 to 5,000
 episodes and a seed, press Train, and watch the Q-table fill in, the return curve climb and the greedy path
 drop to 8 steps. Then click any cell to watch the greedy agent walk from there. The page (`docs/`) is a
 JavaScript port of `gridworld.py` and `q_learning.py`. `tests/test_web_demo.py` runs it under Node.js and
@@ -166,6 +166,22 @@ What the numbers say:
 
 Full tables for both schedules: `results/gridworld/summary.md`. Per-episode records are in
 `results/gridworld/curves.npz` and the learned Q-tables in `results/gridworld/q_tables.npz`.
+
+**Very short training (10 to 50 episodes).** With so few episodes, epsilon reaches 0.01 after only 5 to 25
+of them, before the agent has explored the grid. A greedy agent that fails usually circles through a loop of
+2 to 6 cells until the 50-step limit; a few keep walking into a wall. Same settings, 10 seeds each (`results/gridworld/short/summary.md`):
+
+| episodes | 10 | 20 | 30 | 50 |
+|---|---|---|---|---|
+| seeds whose greedy agent reaches the goal from (0, 0) | 0/10 | 0/10 | 3/10 | 4/10 |
+| cells where the greedy action is a shortest-path move (of 21) | 12.5 | 15.4 | 17.0 | 19.6 |
+| seeds with a shortest-path move in all 21 cells | 0/10 | 0/10 | 0/10 | 2/10 |
+| mean episode reward, all episodes | -51.5 | -38.5 | -33.1 | -26.0 |
+| mean abs error of max Q vs V* | 6.7 | 6.7 | 6.5 | 5.9 |
+
+The seeds that do reach the goal take the 8-step path. Exploring longer helps here too: with epsilon decaying
+over 250 episodes instead, all 10 seeds reach the goal after 50 episodes. Reproduce with
+`python -m rl_agent.gridworld_experiment --budgets 10 20 30 50 --out results/gridworld/short`.
 
 Reproduce (about 30 s for 6 budgets x 10 seeds plus the ablation, then the figures):
 

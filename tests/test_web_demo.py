@@ -79,7 +79,7 @@ def test_shortest_distances_and_optimal_values_match():
     np.testing.assert_allclose(np.array(js["q"]).reshape(25, 4), gw.optimal_q_values(grid, 0.99), atol=1e-9)
 
 
-@pytest.mark.parametrize(("budget", "decay_episodes"), [(500, 0), (2000, 0), (1000, 250)])
+@pytest.mark.parametrize(("budget", "decay_episodes"), [(10, 0), (50, 0), (500, 0), (2000, 0), (1000, 250)])
 def test_epsilon_schedule_matches(budget, decay_episodes):
     episodes = [0, 1, 124, 125, 249, 250, 251, 499, budget // 2, budget - 1]
     js = run_js(
@@ -160,3 +160,35 @@ def test_browser_trainer_learns_like_the_python_agent():
         assert run["n"] == run["evals"] == 1000
         assert 500 <= run["ma"] <= 650
         assert run["eps"][0] == 1.0 and run["eps"][500] == pytest.approx(0.01)
+
+
+def test_short_budget_trainer_finishes():
+    """The demo offers budgets as small as 10 episodes: epsilon still falls to 0.01 halfway, and
+    every episode gets its greedy evaluation."""
+    js = run_js(
+        "const t = new G.Trainer(10, 0); while (!t.done) t.runEpisode();"
+        " out({n: t.history.return.length, evals: t.evals.steps.length, eps: t.history.epsilon});"
+    )
+    assert js["n"] == js["evals"] == 10
+    assert js["eps"][0] == 1.0 and js["eps"][5] == pytest.approx(0.01)
+
+
+def test_every_budget_in_the_menu_has_python_results():
+    """Each budget in the demo's menu needs an entry in app.js's PYTHON_RESULTS, and the entry's
+    seed counts must match the Python summaries it was copied from."""
+    import re
+
+    menu = re.search(r'<select id="budget">(.*?)</select>', (DOCS / "index.html").read_text(), re.S).group(1)
+    budgets = [int(b) for b in re.findall(r"<option[^>]*>(\d+)</option>", menu)]
+    app = (DOCS / "app.js").read_text()
+    block = re.search(r"const PYTHON_RESULTS = \{(.*?)\n\};", app, re.S).group(1)
+    entries = {int(m[0]): (int(m[1]), int(m[2])) for m in re.findall(r"(\d+): \{ reached: (\d+),.*?allOpt: (\d+)", block)}
+    assert sorted(entries) == sorted(budgets)
+
+    results = Path(__file__).resolve().parents[1] / "results" / "gridworld"
+    summary = {}
+    for path in (results / "summary.json", results / "short" / "summary.json"):
+        summary.update(json.loads(path.read_text())["main"])
+    for b, (reached, all_opt) in entries.items():
+        agg = summary[str(b)]["aggregate"]
+        assert (reached, all_opt) == (agg["final_reached"], agg["seeds_all_actions_optimal"]), b

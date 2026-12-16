@@ -92,6 +92,7 @@ def plot_rewards_per_episode(runs: dict[int, list[dict]], path: str | Path, wind
             ax.set_ylabel("total reward in the episode")
         if i >= len(budgets) - axes.shape[1]:
             ax.set_xlabel("training episode")
+            ax.tick_params(labelbottom=True)  # sharex hides them on a panel with no panel below it
         if i % axes.shape[1] == axes.shape[1] - 1:
             _ref_text(ax, OPTIMAL_RETURN, f"optimal +{OPTIMAL_RETURN:g}")
     handles = [Line2D([], [], color=BLUE, linewidth=0.6, alpha=0.6, label="each episode"),
@@ -126,6 +127,7 @@ def plot_moving_average(runs: dict[int, list[dict]], path: str | Path, window: i
             ax.set_ylabel(f"{window}-episode moving average")
         if i >= len(budgets) - axes.shape[1]:
             ax.set_xlabel("training episode")
+            ax.tick_params(labelbottom=True)  # sharex hides them on a panel with no panel below it
         if i % axes.shape[1] == axes.shape[1] - 1:
             _ref_text(ax, OPTIMAL_RETURN, f"optimal +{OPTIMAL_RETURN:g}")
     handles = [Line2D([], [], color=BLUE, linewidth=2.0, label="this budget, mean of seeds"),
@@ -155,8 +157,11 @@ def plot_eval_steps(runs: dict[int, list[dict]], path: str | Path) -> None:
         _ref_line(ax, shortest)
         _ref_line(ax, MAX_EPISODE_STEPS, style=":")
         last_miss = max(int(np.max(np.flatnonzero(row != shortest), initial=-1)) for row in steps) + 2
-        ax.annotate(f"all seeds at {shortest}\nfrom episode {last_miss}", (last_miss, 0.42),
-                    xycoords=("data", "axes fraction"), xytext=(4, 0), textcoords="offset points",
+        if last_miss <= steps.shape[1]:
+            note, at = f"all seeds at {shortest}\nfrom episode {last_miss}", last_miss
+        else:  # some seed is still off the shortest path after the last episode
+            note, at = f"{int(np.sum(steps[:, -1] == shortest))} of {len(steps)} seeds\nat {shortest} at the end", steps.shape[1]
+        ax.annotate(note, (at, 0.42), xycoords=("data", "axes fraction"), xytext=(4, 0), textcoords="offset points",
                     fontsize=8, color=TEXT_2)
         ax.set_xscale("log")
         ax.set_xlim(1, max(budgets))
@@ -167,6 +172,7 @@ def plot_eval_steps(runs: dict[int, list[dict]], path: str | Path) -> None:
             ax.set_ylabel("steps to reach the goal")
         if i >= len(budgets) - axes.shape[1]:
             ax.set_xlabel("training episode (log scale)")
+            ax.tick_params(labelbottom=True)  # sharex hides them on a panel with no panel below it
         if i % axes.shape[1] == axes.shape[1] - 1:
             _ref_text(ax, shortest, f"shortest ({shortest})")
             _ref_text(ax, MAX_EPISODE_STEPS, f"cut off ({MAX_EPISODE_STEPS})")
