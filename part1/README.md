@@ -73,7 +73,15 @@ minutes).
 
 ## CartPole-v1 results
 
-CartPole-v1 caps episodes at 500 steps and counts as solved at an average of 475.
+**The game.** A pole stands on a cart that slides along a track. Each step the agent pushes the cart left or
+right to keep the pole upright. It sees 4 numbers: the cart's position and speed, and the pole's angle and how
+fast it is turning. It earns +1 for every step the pole stays up, so an episode's return is simply the number
+of steps it lasted. The episode ends when the pole tips more than 12 degrees, when the cart runs off the
+track, or after 500 steps.
+
+CartPole-v1 caps episodes at 500 steps and counts as solved at an average of 475. The random policy's 21.7
+below therefore means the pole falls after about 22 steps, while the trained Double DQN keeps it up for all
+500.
 
 | policy | held-out return (100 episodes) | min | max | env steps to solve | wall time |
 |---|---|---|---|---|---|
