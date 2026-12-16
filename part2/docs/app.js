@@ -43,6 +43,8 @@ const ui = {
   report: null,
   dirtyCharts: true,
   hoverEpisode: null,
+  logCount: 0, // finished episodes already in the episode log
+  logReached: 0, // of those, episodes that reached G
 };
 
 // ---------- colors ----------
@@ -280,26 +282,39 @@ function renderCharts() {
   const returns = tr.history.return;
   const ma = G.rolling(returns, MA_WINDOW);
 
-  // Return per episode: the y-range only grows, so the chart does not jump around while training.
+  const signedTick = (t) => (t > 0 ? `+${t}` : String(t));
+  const ticksFor = (lo, hi) => {
+    const step = niceStep(hi - lo, 5);
+    const ticks = [];
+    for (let t = Math.ceil(lo / step) * step; t <= hi; t += step) ticks.push(t);
+    return ticks;
+  };
+  const half = Math.max(1, Math.round(budget * G.DEFAULT_CONFIG.epsDecayFraction));
+  const marks = (c) =>
+    `<line x1="${c.x(half)}" x2="${c.x(half)}" y1="${M.t}" y2="${M.t + c.ph}" stroke="var(--axis)" stroke-dasharray="3 3"/>`
+    + `<text x="${c.x(half) + 5}" y="${M.t + c.ph - 6}">epsilon reaches 0.01</text>`
+    + `<line x1="${M.l}" x2="${M.l + c.pw}" y1="${c.y(3)}" y2="${c.y(3)}" stroke="var(--ink-2)" stroke-dasharray="5 4"/>`
+    + `<text x="${M.l + c.pw + 6}" y="${c.y(3) + 4}">best possible, +3</text>`;
+
+  // 1. Cumulative reward per episode. The y-range only grows, so the chart does not jump around while training.
   const minRet = returns.length ? Math.min(...returns) : -100;
   charts.retLo = Math.min(charts.retLo ?? -100, Math.floor(minRet / 50) * 50);
-  const yLo = charts.retLo;
-  const yHi = 10;
-  const step = niceStep(yHi - yLo, 5);
-  const ticks = [];
-  for (let t = Math.ceil(yLo / step) * step; t <= yHi; t += step) ticks.push(t);
-  const r = chartFrame($("chart-return"), 230, budget, yLo, yHi, ticks, (t) => (t > 0 ? `+${t}` : String(t)));
-  let out = r.out;
-  const half = Math.max(1, Math.round(budget * G.DEFAULT_CONFIG.epsDecayFraction));
-  out += `<line x1="${r.x(half)}" x2="${r.x(half)}" y1="${M.t}" y2="${M.t + r.ph}" stroke="var(--axis)" stroke-dasharray="3 3"/>`;
-  out += `<text x="${r.x(half) + 5}" y="${M.t + r.ph - 6}">epsilon reaches 0.01</text>`;
-  out += `<line x1="${M.l}" x2="${M.l + r.pw}" y1="${r.y(3)}" y2="${r.y(3)}" stroke="var(--ink-2)" stroke-dasharray="5 4"/>`;
-  out += `<text x="${M.l + r.pw + 6}" y="${r.y(3) + 4}">best possible, +3</text>`;
-  out += `<path d="${polyline(returns, r.x, r.y)}" fill="none" stroke="var(--context)" stroke-width="1"/>`;
-  out += `<path d="${polyline(ma, r.x, r.y)}" fill="none" stroke="var(--series)" stroke-width="2" stroke-linejoin="round"/>`;
-  out += `<g class="hover"></g>`;
-  $("chart-return").innerHTML = out;
-  charts.ret = { ...r, ma };
+  const r = chartFrame($("chart-return"), 210, budget, charts.retLo, 10, ticksFor(charts.retLo, 10), signedTick);
+  $("chart-return").innerHTML = r.out + marks(r)
+    + `<path d="${polyline(returns, r.x, r.y)}" fill="none" stroke="var(--series)" stroke-width="1.25" stroke-linejoin="round"/>`
+    + `<g class="hover"></g>`;
+  charts.ret = r;
+
+  // 2. Moving average reward over 100 episodes.
+  const minMa = ma.length ? Math.min(...ma) : -100;
+  charts.maLo = Math.min(charts.maLo ?? -100, Math.floor(minMa / 20) * 20);
+  const m = chartFrame($("chart-ma"), 210, budget, charts.maLo, 10, ticksFor(charts.maLo, 10), signedTick);
+  $("chart-ma").innerHTML = m.out + marks(m)
+    + `<path d="${polyline(ma, m.x, m.y)}" fill="none" stroke="var(--series)" stroke-width="2" stroke-linejoin="round"/>`
+    + `<g class="hover"></g>`;
+  charts.ma = { ...m, ma };
+
+  let out;
 
   // Greedy evaluation steps.
   const steps = tr.evals.steps;
@@ -319,7 +334,7 @@ function renderCharts() {
 function renderHover() {
   const e = ui.hoverEpisode;
   const tr = ui.trainer;
-  for (const [id, key] of [["chart-return", "ret"], ["chart-steps", "steps"]]) {
+  for (const [id, key] of [["chart-return", "ret"], ["chart-ma", "ma"], ["chart-steps", "steps"]]) {
     const g = $(id).querySelector(".hover");
     const c = charts[key];
     if (!g || !c) continue;
@@ -330,7 +345,8 @@ function renderHover() {
     const x = c.x(e);
     let out = `<line x1="${x}" x2="${x}" y1="${M.t}" y2="${M.t + c.ph}" stroke="var(--ink-2)" stroke-width="1"/>`;
     const dot = (v, fill) => `<circle cx="${x}" cy="${c.y(v)}" r="4.5" fill="${fill}" stroke="var(--surface)" stroke-width="2"/>`;
-    if (key === "ret") out += dot(tr.history.return[e - 1], "var(--context)") + dot(c.ma[e - 1], "var(--series)");
+    if (key === "ret") out += dot(tr.history.return[e - 1], "var(--series)");
+    else if (key === "ma") out += dot(c.ma[e - 1], "var(--series)");
     else out += dot(tr.evals.steps[e - 1], "var(--series)");
     g.innerHTML = out;
   }
@@ -338,7 +354,7 @@ function renderHover() {
 
 function chartHover(ev) {
   const svg = ev.currentTarget;
-  const c = svg.id === "chart-return" ? charts.ret : charts.steps;
+  const c = { "chart-return": charts.ret, "chart-ma": charts.ma, "chart-steps": charts.steps }[svg.id];
   const tr = ui.trainer;
   if (!c || tr.episode === 0) return hideTooltip();
   const rect = svg.getBoundingClientRect();
@@ -357,8 +373,10 @@ function chartHover(ev) {
   showTooltip(ev, `
     <b>Episode ${fmtInt.format(e)}</b>
     <table>
-      <tr><td class="muted">return</td><td>${signed(ret, 0)}</td></tr>
-      <tr><td class="muted">100-episode average</td><td>${signed(charts.ret.ma[i], 2)}</td></tr>
+      <tr><td class="muted">total reward</td><td>${signed(ret, 0)}</td></tr>
+      <tr><td class="muted">steps</td><td>${tr.history.steps[i]}, ${tr.history.reachedGoal[i] ? "reached G" : "cut off at 50"}</td></tr>
+      <tr><td class="muted">obstacle hits, off-grid moves</td><td>${tr.history.obstacleHits[i]}, ${tr.history.offGridHits[i]}</td></tr>
+      <tr><td class="muted">100-episode average</td><td>${signed(charts.ma.ma[i], 2)}</td></tr>
       <tr><td class="muted">epsilon</td><td>${tr.history.epsilon[i].toFixed(3)}</td></tr>
       <tr><td class="muted">greedy steps from S</td><td>${tr.evals.reachedGoal[i] ? evalSteps : "50, cut off"}</td></tr>
     </table>`);
@@ -494,6 +512,76 @@ function renderQTable() {
   $("qtable").innerHTML = html + "</tbody>";
 }
 
+// ---------- episode log ----------
+
+/** Mean reward of the last 100 finished episodes up to episode index i (fewer at the start). */
+function movingAverageAt(returns, i) {
+  const lo = Math.max(0, i + 1 - MA_WINDOW);
+  let sum = 0;
+  for (let k = lo; k <= i; k++) sum += returns[k];
+  return sum / (i + 1 - lo);
+}
+
+function logRow(i) {
+  const tr = ui.trainer;
+  const h = tr.history;
+  const shortest = dist[G.START_STATE];
+  const evalSteps = tr.evals.steps[i];
+  const test = tr.evals.reachedGoal[i] ? `${evalSteps} steps${evalSteps === shortest ? " (shortest)" : ""}` : "cut off at 50";
+  const ended = h.reachedGoal[i] ? "reached G" : "cut off at 50";
+  return `<tr><td>${fmtInt.format(i + 1)}</td><td>${h.steps[i]}</td><td>${signed(h.return[i], 0)}</td>`
+    + `<td${h.reachedGoal[i] ? "" : ' class="cut"'}>${ended}</td><td>${h.obstacleHits[i]}</td><td>${h.offGridHits[i]}</td>`
+    + `<td>${h.epsilon[i].toFixed(3)}</td><td>${signed(movingAverageAt(h.return, i), 2)}</td>`
+    + `<td${tr.evals.reachedGoal[i] ? "" : ' class="cut"'}>${test}</td></tr>`;
+}
+
+function renderLog() {
+  const tr = ui.trainer;
+  const h = tr.history;
+  if (tr.episode > ui.logCount) {
+    // Add only the episodes finished since the last frame, newest on top.
+    const rows = [];
+    for (let i = ui.logCount; i < tr.episode; i++) {
+      rows.push(logRow(i));
+      if (h.reachedGoal[i]) ui.logReached += 1;
+    }
+    $("log-rows").insertAdjacentHTML("afterbegin", rows.reverse().join(""));
+    ui.logCount = tr.episode;
+  }
+  const c = tr.current;
+  $("log-live").innerHTML = c
+    ? `<tr class="live"><td>${fmtInt.format(tr.episode + 1)}</td><td>${c.steps}</td><td>${signed(c.total, 0)}</td>`
+      + `<td>in progress</td><td>${c.obstacleHits}</td><td>${c.offGridHits}</td><td>${c.epsilon.toFixed(3)}</td><td></td><td></td></tr>`
+    : "";
+  const n = ui.logCount;
+  if (n === 0) {
+    $("log-summary").textContent = c ? "Episode 1 is in progress." : "No episodes yet. Press Train or +1 episode.";
+    return;
+  }
+  const pct = Math.round((100 * ui.logReached) / n);
+  $("log-summary").textContent = `${fmtInt.format(n)} of ${fmtInt.format(tr.episodes)} episodes finished: `
+    + `${fmtInt.format(ui.logReached)} reached G (${pct}%), ${fmtInt.format(n - ui.logReached)} were cut off at 50 steps. `
+    + `Last episode: ${h.steps[n - 1]} steps, total reward ${signed(h.return[n - 1], 0)}.`;
+}
+
+function downloadCsv() {
+  const tr = ui.trainer;
+  const h = tr.history;
+  const lines = ["episode,steps,total_reward,reached_goal,obstacle_hits,off_grid_moves,epsilon,moving_average_100,greedy_test_steps,greedy_test_reached_goal"];
+  for (let i = 0; i < tr.episode; i++) {
+    lines.push([i + 1, h.steps[i], h.return[i], h.reachedGoal[i], h.obstacleHits[i], h.offGridHits[i], h.epsilon[i].toFixed(6),
+      movingAverageAt(h.return, i).toFixed(4), tr.evals.steps[i], tr.evals.reachedGoal[i]].join(","));
+  }
+  const url = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], { type: "text/csv" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `gridworld-episodes-${tr.episodes}-seed${tr.seed}.csv`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function renderLegends() {
   const sw = (svg) => `<svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true">${svg}</svg>`;
   $("grid-legend").innerHTML = [
@@ -502,10 +590,6 @@ function renderLegends() {
     [sw(`<line x1="2" y1="8" x2="20" y2="8" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>`), "greedy path"],
     [sw(`<circle cx="11" cy="8" r="6" fill="var(--ink)" stroke="var(--surface)" stroke-width="2"/>`), "agent"],
     [sw(`<rect x="3" y="1" width="16" height="14" fill="var(--obstacle)"/><rect x="3" y="1" width="16" height="14" fill="url(#hatch)"/>`), "obstacle"],
-  ].map(([icon, label]) => `<span class="key">${icon}${label}</span>`).join("");
-  $("return-legend").innerHTML = [
-    [sw(`<line x1="2" y1="8" x2="20" y2="8" stroke="var(--context)" stroke-width="2"/>`), "each episode"],
-    [sw(`<line x1="2" y1="8" x2="20" y2="8" stroke="var(--series)" stroke-width="2.5"/>`), "100-episode average"],
   ].map(([icon, label]) => `<span class="key">${icon}${label}</span>`).join("");
   const stops = [];
   for (let i = 0; i <= 10; i++) stops.push(`${qColor(-Q_SCALE + (2 * Q_SCALE * i) / 10)} ${i * 10}%`);
@@ -559,6 +643,11 @@ function newTrainer() {
   ui.lastStep = null;
   ui.hoverEpisode = null;
   charts.retLo = undefined;
+  charts.maLo = undefined;
+  ui.logCount = 0;
+  ui.logReached = 0;
+  $("log-rows").innerHTML = "";
+  $("log-live").innerHTML = "";
   const budget = Number($("budget").value);
   const seed = Math.max(0, Math.floor(Number($("seed").value) || 0));
   ui.trainer = new G.Trainer(budget, seed);
@@ -645,6 +734,7 @@ function renderAll() {
   renderGrid();
   if (ui.dirtyCharts) renderCharts();
   renderTiles();
+  renderLog();
   renderStatus();
   renderQTable();
   renderButtons();
@@ -662,6 +752,7 @@ function renderButtons() {
   $("train").disabled = tr.done;
   $("one").disabled = tr.done || ui.running;
   $("greedy").disabled = ui.running;
+  $("csv").disabled = tr.episode === 0;
 }
 
 function train() {
@@ -718,6 +809,7 @@ function init() {
   $("one").addEventListener("click", oneEpisode);
   $("reset").addEventListener("click", newTrainer);
   $("greedy").addEventListener("click", () => runGreedy());
+  $("csv").addEventListener("click", downloadCsv);
 
   const grid = $("grid");
   grid.addEventListener("pointermove", gridHover);
@@ -737,7 +829,7 @@ function init() {
       pick(ev.target);
     }
   });
-  for (const id of ["chart-return", "chart-steps"]) {
+  for (const id of ["chart-return", "chart-ma", "chart-steps"]) {
     $(id).addEventListener("pointermove", chartHover);
     $(id).addEventListener("pointerleave", () => { ui.hoverEpisode = null; renderHover(); hideTooltip(); });
   }

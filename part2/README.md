@@ -13,8 +13,17 @@ Every command below runs from this folder: `cd part2`. Part 2 does not need PyTo
 ## Live demo
 
 **[Open the interactive demo](https://abhayrkhot.github.io/gymnasium-rl-agent/)**. It trains the agent in your browser. Pick 10 to 5,000
-episodes and a seed, press Train, and watch the Q-table fill in, the return curve climb and the greedy path
-drop to 8 steps. Then click any cell to watch the greedy agent walk from there. The page (`docs/`) is a
+episodes and a seed, press Train, and watch the Q-table fill in while the three required plots update live:
+
+1. cumulative reward per episode,
+2. moving average reward over 100 episodes,
+3. steps to reach the goal during evaluation (a greedy run from S after every episode).
+
+Below them, a log shows what happened in every episode as it finishes: its steps, total reward, whether it
+reached G or was cut off at 50 steps, obstacle hits, off-grid moves, epsilon, the 100-episode average and the
+greedy test. The top row follows the episode in progress step by step, and **Download CSV** saves the whole
+log. Hover over any chart for that episode's details, and click any cell to watch the greedy agent walk from
+there. The page (`docs/`) is a
 JavaScript port of `gridworld.py` and `q_learning.py`. `tests/test_web_demo.py` runs it under Node.js and
 checks it against the Python code: every transition, the Q update, the epsilon schedule, the greedy policy
 and its score.

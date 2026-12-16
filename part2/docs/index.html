@@ -121,6 +121,16 @@
   .about p, .about li { font-size: 14px; }
   .about ul { padding-left: 18px; margin: 0; }
   code { font-size: 13px; }
+  .log-card { margin-top: 16px; }
+  .log-head { display: flex; align-items: center; gap: 12px; }
+  .log-head h2 { margin: 0; flex: 1; }
+  .log-summary { font-size: 14px; margin: 0 0 8px; min-height: 1.5em; }
+  .log-wrap { max-height: 380px; overflow: auto; border: 1px solid var(--gridline); border-radius: 8px; }
+  #log { width: 100%; margin: 0; }
+  #log thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); box-shadow: inset 0 -1px 0 var(--gridline); white-space: nowrap; }
+  #log td { white-space: nowrap; }
+  #log tr.live td { color: var(--series); font-weight: 600; }
+  #log td.cut { color: var(--ink-2); }
   #tooltip {
     position: fixed; z-index: 10; pointer-events: none; max-width: 280px;
     background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 8px;
@@ -185,18 +195,41 @@
     <section aria-label="Training progress">
       <div class="tiles" id="tiles"></div>
       <div class="card">
-        <h2>Return per training episode</h2>
-        <div class="legend chart-legend" id="return-legend"></div>
-        <svg class="chart" id="chart-return" aria-label="Return per training episode and its 100-episode moving average"></svg>
+        <h2>1. Cumulative reward per episode</h2>
+        <p class="sub">The total reward the agent collected in each training episode. +3 is the best possible.</p>
+        <svg class="chart" id="chart-return" aria-label="Cumulative reward in each training episode"></svg>
       </div>
       <div class="card">
-        <h2>Steps the greedy agent needs from S, checked after every episode</h2>
-        <p class="sub">8 is the shortest path. A policy that never reaches G is cut off at 50.</p>
+        <h2>2. Moving average reward over 100 episodes</h2>
+        <p class="sub">The mean reward of the last 100 episodes (of all of them, before episode 100).</p>
+        <svg class="chart" id="chart-ma" aria-label="100-episode moving average of the episode reward"></svg>
+      </div>
+      <div class="card">
+        <h2>3. Steps to reach the goal during evaluation</h2>
+        <p class="sub">After every episode the greedy agent (no random moves) walks from S. 8 is the shortest path; a policy that never reaches G is cut off at 50.</p>
         <svg class="chart" id="chart-steps" aria-label="Greedy evaluation steps from the start after each training episode"></svg>
       </div>
       <p class="pyref" id="pyref"></p>
     </section>
   </div>
+
+  <section class="card log-card" aria-labelledby="log-title">
+    <div class="log-head">
+      <h2 id="log-title">What happened in every episode</h2>
+      <button id="csv" type="button">Download CSV</button>
+    </div>
+    <p class="sub">One row per training episode, newest first, filled in live while the agent trains. The top row is the episode in progress. The greedy test is a run from S with no random moves, made right after the episode.</p>
+    <p class="log-summary" id="log-summary" aria-live="polite"></p>
+    <div class="log-wrap">
+      <table id="log">
+        <thead>
+          <tr><th>Episode</th><th>Steps</th><th>Total reward</th><th>How it ended</th><th>Obstacle hits</th><th>Off-grid moves</th><th>Epsilon</th><th>100-episode average</th><th>Greedy test from S</th></tr>
+        </thead>
+        <tbody id="log-live"></tbody>
+        <tbody id="log-rows"></tbody>
+      </table>
+    </div>
+  </section>
 
   <details id="qtable-details">
     <summary>Q-table as numbers (21 cells x 4 actions)</summary>
