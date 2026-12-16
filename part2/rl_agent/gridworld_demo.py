@@ -87,7 +87,7 @@ def write_gif(copies: dict[int, QLearningAgent], path: Path, frame_ms: int = 280
     from matplotlib.patches import Circle, Polygon, Rectangle
     from PIL import Image
 
-    from rl_agent.plots import TEXT, TEXT_2
+    from rl_agent.plot_style import TEXT, TEXT_2
 
     # Same diverging scale as the web demo: red for negative Q, gray at 0, blue for positive.
     cmap = LinearSegmentedColormap.from_list("q", ["#9d2b2c", "#efefef", "#1757ac"])

@@ -18,7 +18,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch, Rectangle  # noqa: E402
 
 from rl_agent.gridworld import ACTION_DELTAS, MAX_EPISODE_STEPS, GridWorldEnv  # noqa: E402
-from rl_agent.plots import GRID, REF, SERIES, TEXT, TEXT_2, _rolling, _style  # noqa: E402
+from rl_agent.plot_style import GRID, REF, SERIES, TEXT, TEXT_2, _rolling, _style  # noqa: E402
 
 OPTIMAL_RETURN = 3.0
 BLUE = SERIES[0]

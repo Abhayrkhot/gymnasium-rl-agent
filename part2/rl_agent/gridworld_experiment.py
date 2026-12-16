@@ -26,7 +26,7 @@ import numpy as np
 
 from rl_agent.gridworld import ENV_ID, GOAL, MAX_EPISODE_STEPS, OBSTACLES, START, optimal_q_values
 from rl_agent.gridworld_plots import plot_eval_steps, plot_moving_average, plot_policies, plot_rewards_per_episode
-from rl_agent.plots import _rolling
+from rl_agent.plot_style import _rolling
 from rl_agent.q_learning import QLearningConfig, train
 
 MA_WINDOW = 100

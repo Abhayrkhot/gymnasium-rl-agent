@@ -15,7 +15,7 @@ import numpy as np
 import pytest
 
 from rl_agent import gridworld as gw
-from rl_agent.plots import _rolling
+from rl_agent.plot_style import _rolling
 from rl_agent.q_learning import QLearningAgent, QLearningConfig, greedy_episode, policy_report, train
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
